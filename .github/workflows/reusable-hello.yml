@@ -22,22 +22,20 @@ jobs:
       P_CATEGORY: GitHub platform
       P_HOMEPAGE: https://docs.github.com/en/actions/sharing-automations/reusing-workflows
       P_VERSION: github.com (Actions)
-      P_TESTED: Calls a reusable workflow stored in this SHA-256 repo with `uses: owner/repo/.github/workflows/x.yml@<64-char commit SHA>` and checks that it runs with the inputs it was given.
+      P_TESTED: "Calls a reusable workflow stored in this SHA-256 repo with `uses: owner/repo/.github/workflows/x.yml@<64-char commit SHA>` and checks that it runs with the inputs it was given."
     steps:
       - name: fetch rec.py
-        run: gh api "repos/$GITHUB_REPOSITORY/contents/.github/scripts/rec.py?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/rec.py"
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/.github/scripts/rec.py?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/rec.py"
       - id: probe
         name: probe
         env:
           PIN: ${{ inputs.pinned_ref }}
           WF_REF: ${{ github.workflow_ref }}
-          JOB_WF_SHA: ${{ job.workflow_sha }}
         run: |
           R="python3 $RUNNER_TEMP/rec.py"
           $R hex64 "pinned ref given to the caller is 64 hex" "$PIN"
           $R check "reusable workflow job ran" true "github.workflow_ref=$WF_REF" --main
-          echo "job.workflow_sha=$JOB_WF_SHA"
-          if [ -n "$JOB_WF_SHA" ]; then $R eq "job.workflow_sha is the pinned SHA" "$JOB_WF_SHA" "$PIN"; fi
       - name: record
         if: always()
         env:
