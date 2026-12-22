@@ -463,7 +463,7 @@ probe("action/tj-actions-changed-files", "tj-actions/changed-files", "https://gi
 """)
 
 probe("action/dorny-paths-filter", "dorny/paths-filter", "https://github.com/dorny/paths-filter",
-      "Runs paths-filter with base = the 64-char root SHA and ref = HEAD (as push events do with the before SHA) and checks which filters match; a control run passes the same base as a tag name.",
+      "Runs paths-filter with base = the 64-char root SHA and ref = HEAD (as push events do with the before SHA) and checks which filters match; a control run passes the same two commits as names (tag, branch).",
       action="dorny/paths-filter@v4", steps=r"""
 - uses: actions/checkout@v7
   with:
@@ -487,7 +487,7 @@ probe("action/dorny-paths-filter", "dorny/paths-filter", "https://github.com/dor
   continue-on-error: true
   with:
     base: probe-root
-    ref: ${{ github.sha }}
+    ref: main
     filters: |
       workflows:
         - '.github/**'
@@ -495,7 +495,7 @@ probe("action/dorny-paths-filter", "dorny/paths-filter", "https://github.com/dor
   id: probe
   run: |
     R="python3 $RUNNER_TEMP/rec.py"
-    $R check "control: same diff with base given as a tag name (probe-root) works" "${{ steps.pfname.outcome == 'success' && steps.pfname.outputs.workflows == 'true' }}" "outcome ${{ steps.pfname.outcome }}, workflows=${{ steps.pfname.outputs.workflows }}"
+    $R check "control: same diff with names (base: tag probe-root, ref: main) works" "${{ steps.pfname.outcome == 'success' && steps.pfname.outputs.workflows == 'true' }}" "outcome ${{ steps.pfname.outcome }}, workflows=${{ steps.pfname.outputs.workflows }}"
     $R check "paths-filter step succeeded" "${{ steps.pf.outcome == 'success' }}" "outcome ${{ steps.pf.outcome }}, changes ${{ steps.pf.outputs.changes }}" --main
     $R eq "filter 'workflows' matched" "${{ steps.pf.outputs.workflows }}" true --main
     $R eq "filter 'gocmd' matched" "${{ steps.pf.outputs.gocmd }}" true --main
