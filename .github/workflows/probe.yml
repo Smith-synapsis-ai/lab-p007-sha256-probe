@@ -1322,8 +1322,21 @@ jobs:
         with:
           path: _site
       - uses: actions/deploy-pages@v5
-        id: dep
+        id: dep1
         continue-on-error: true
+      - name: wait before retry
+        if: steps.dep1.outcome == 'failure'
+        run: sleep 20
+      - uses: actions/deploy-pages@v5
+        id: dep2
+        if: steps.dep1.outcome == 'failure'
+        continue-on-error: true
+      - name: pick attempt
+        id: dep
+        if: always()
+        run: |
+          if [ "${{ steps.dep1.outcome }}" = success ]; then echo "page_url=${{ steps.dep1.outputs.page_url }}" >> "$GITHUB_OUTPUT"; echo "outcome=success" >> "$GITHUB_OUTPUT"
+          else echo "page_url=${{ steps.dep2.outputs.page_url }}" >> "$GITHUB_OUTPUT"; echo "outcome=${{ steps.dep2.outcome }}" >> "$GITHUB_OUTPUT"; fi
       - name: probe
         id: probe
         run: |
@@ -1331,7 +1344,8 @@ jobs:
           $R set subject_version "configure-pages $(python3 $RUNNER_TEMP/rec.py action actions/configure-pages@v6 | tail -1), upload-pages-artifact $(python3 $RUNNER_TEMP/rec.py action actions/upload-pages-artifact@v5 | tail -1), deploy-pages $(python3 $RUNNER_TEMP/rec.py action actions/deploy-pages@v5 | tail -1)"
           $R check "configure-pages succeeded" "${{ steps.cp.outcome == 'success' }}" "outcome ${{ steps.cp.outcome }}, base ${{ steps.cp.outputs.base_url }}"
           $R check "upload-pages-artifact succeeded" "${{ steps.upa.outcome == 'success' }}" "outcome ${{ steps.upa.outcome }}" --main
-          $R check "deploy-pages succeeded" "${{ steps.dep.outcome == 'success' }}" "outcome ${{ steps.dep.outcome }}, ${{ steps.dep.outputs.page_url }}" --main
+          $R check "deploy-pages succeeded" "${{ steps.dep.outputs.outcome == 'success' }}" "outcome ${{ steps.dep.outputs.outcome }} (first attempt ${{ steps.dep1.outcome }}), ${{ steps.dep.outputs.page_url }}" --main
+          if [ "${{ steps.dep1.outcome }}" != success ]; then $R note "deploy-pages needed a second attempt (first attempt: ${{ steps.dep1.outcome }})."; fi
           URL='${{ steps.dep.outputs.page_url }}'
           GOT=""
           if [ -n "$URL" ]; then

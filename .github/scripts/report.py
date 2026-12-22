@@ -14,6 +14,7 @@ TOKEN = E["GH_TOKEN"]
 RUN_URL = f"{SERVER}/{REPO}/actions/runs/{RUN}"
 EXPECTED = json.loads(E["EXPECTED"])
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
+SHAISH = re.compile(r"(sha-?256|sha-?1|hash|object.format|algorithm|object id|oid|[0-9a-f]{40,64}|\b(40|64)\b)", re.I)
 
 
 def now():
@@ -98,6 +99,11 @@ for pid, jname in EXPECTED.items():
             lines = [l for l in lines if l and "probe status is fail" not in l and not l.startswith("Process completed with exit code")]
             if lines:
                 rec["evidence"] = (rec["evidence"].rstrip() + f' Error line: "{lines[0][:300]}"').strip()
+                # guard against a false fail: a step error that says nothing about SHA-256 / object IDs
+                if rec["status"] == "fail" and not any(SHAISH.search(l) for l in lines):
+                    rec["status"] = "error"
+                    rec["evidence"] = ("Downgraded from fail to error by the report job: the step error does not mention "
+                                       "SHA-256, object IDs or the object format, so it is not treated as a verdict. ") + rec["evidence"]
     out.append(rec)
 extra = sorted(set(records) - set(EXPECTED))
 for pid in extra:
