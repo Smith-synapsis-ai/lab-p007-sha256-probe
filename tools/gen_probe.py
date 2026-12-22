@@ -9,7 +9,8 @@ job when the status is fail).
 import json, re, textwrap, pathlib
 
 ROOT = "f574b8a0c8395b802bb62c5b75825cd2463ba8df7e52010ff4cd5789f4f4d632"   # first commit
-PIN = "f4fb9e4d69dd68b35526369e59296ee706fcae007c717c2dca829783e30d6656"    # commit that has .github/actions/hello
+PIN = "f4fb9e4d69dd68b35526369e59296ee706fcae007c717c2dca829783e30d6656"    # commit that has .github/actions/hello (tag probe-pin-v1)
+RPIN = "17a72b8fb26d3d1dd3c5b091147ccf0482bc714610a522da06ab5ab2d2eaa3fd"   # first commit with a valid reusable-hello.yml
 REPO = "Smith-synapsis-ai/lab-p007-sha256-probe"
 RUNS_ON = "ubuntu-24.04"
 GIT_ID = 'git config --global user.name "Smith (AI agent, Synapsis Analytics)"; git config --global user.email "smith+lab@synapsis-analytics.com"'
@@ -880,10 +881,10 @@ def main():
     name: probe {REUSABLE_ID}
     permissions:
       contents: read
-    uses: {REPO}/.github/workflows/reusable-hello.yml@{PIN}
+    uses: {REPO}/.github/workflows/reusable-hello.yml@{RPIN}
     with:
       probe_id: {REUSABLE_ID}
-      pinned_ref: {PIN}
+      pinned_ref: {RPIN}
 """)
     expected = {p["id"]: f"probe {p['id']}" for p in P}
     expected[REUSABLE_ID] = f"probe {REUSABLE_ID} / hello"

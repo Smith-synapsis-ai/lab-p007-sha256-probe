@@ -1785,10 +1785,10 @@ jobs:
     name: probe platform/actions-reusable-workflow-pin-64
     permissions:
       contents: read
-    uses: Smith-synapsis-ai/lab-p007-sha256-probe/.github/workflows/reusable-hello.yml@f4fb9e4d69dd68b35526369e59296ee706fcae007c717c2dca829783e30d6656
+    uses: Smith-synapsis-ai/lab-p007-sha256-probe/.github/workflows/reusable-hello.yml@17a72b8fb26d3d1dd3c5b091147ccf0482bc714610a522da06ab5ab2d2eaa3fd
     with:
       probe_id: platform/actions-reusable-workflow-pin-64
-      pinned_ref: f4fb9e4d69dd68b35526369e59296ee706fcae007c717c2dca829783e30d6656
+      pinned_ref: 17a72b8fb26d3d1dd3c5b091147ccf0482bc714610a522da06ab5ab2d2eaa3fd
 
   report:
     name: report
