@@ -1,0 +1,54 @@
+# Reusable workflow called by full 64-char commit SHA from probe.yml (platform/actions-reusable-workflow-pin-64).
+name: reusable-hello
+on:
+  workflow_call:
+    inputs:
+      probe_id:
+        type: string
+        required: true
+      pinned_ref:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  hello:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      P_ID: ${{ inputs.probe_id }}
+      P_NAME: Reusable workflow pinned by 64-char SHA
+      P_KIND: platform
+      P_CATEGORY: GitHub platform
+      P_HOMEPAGE: https://docs.github.com/en/actions/sharing-automations/reusing-workflows
+      P_VERSION: github.com (Actions)
+      P_TESTED: Calls a reusable workflow stored in this SHA-256 repo with `uses: owner/repo/.github/workflows/x.yml@<64-char commit SHA>` and checks that it runs with the inputs it was given.
+    steps:
+      - name: fetch rec.py
+        run: gh api "repos/$GITHUB_REPOSITORY/contents/.github/scripts/rec.py?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/rec.py"
+      - id: probe
+        name: probe
+        env:
+          PIN: ${{ inputs.pinned_ref }}
+          WF_REF: ${{ github.workflow_ref }}
+          JOB_WF_SHA: ${{ job.workflow_sha }}
+        run: |
+          R="python3 $RUNNER_TEMP/rec.py"
+          $R hex64 "pinned ref given to the caller is 64 hex" "$PIN"
+          $R check "reusable workflow job ran" true "github.workflow_ref=$WF_REF" --main
+          echo "job.workflow_sha=$JOB_WF_SHA"
+          if [ -n "$JOB_WF_SHA" ]; then $R eq "job.workflow_sha is the pinned SHA" "$JOB_WF_SHA" "$PIN"; fi
+      - name: record
+        if: always()
+        env:
+          P_STEP_OUTCOME: ${{ steps.probe.outcome }}
+        run: python3 "$RUNNER_TEMP/rec.py" finish
+      - name: upload record
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: result-platform__actions-reusable-workflow-pin-64
+          path: ${{ runner.temp }}/result/result.json
+      - name: verdict
+        if: always()
+        run: python3 "$RUNNER_TEMP/rec.py" verdict

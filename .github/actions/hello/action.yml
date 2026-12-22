@@ -1,0 +1,25 @@
+name: hello
+description: Tiny composite action used to test how a SHA-256 repository's actions can be referenced (local path, full 64-char commit SHA, tag).
+inputs:
+  who:
+    description: Name to greet
+    default: world
+outputs:
+  greeting:
+    description: The greeting
+    value: ${{ steps.say.outputs.greeting }}
+  action_ref:
+    description: The ref this action was loaded from
+    value: ${{ steps.say.outputs.action_ref }}
+runs:
+  using: composite
+  steps:
+    - id: say
+      shell: bash
+      env:
+        WHO: ${{ inputs.who }}
+        AREF: ${{ github.action_ref }}
+      run: |
+        echo "greeting=hello $WHO" >> "$GITHUB_OUTPUT"
+        echo "action_ref=$AREF" >> "$GITHUB_OUTPUT"
+        echo "hello $WHO (loaded from ref '$AREF', action path $GITHUB_ACTION_PATH)"

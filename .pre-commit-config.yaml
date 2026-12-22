@@ -1,0 +1,15 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+  - repo: local
+    hooks:
+      - id: object-format
+        name: repository object format is sha256
+        language: system
+        entry: bash -c 'test "$(git rev-parse --show-object-format)" = sha256'
+        pass_filenames: false
+        always_run: true

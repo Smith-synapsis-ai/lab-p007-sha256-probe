@@ -1,0 +1,10 @@
+{
+  "name": "lab-p007-sha256-probe",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Fixture for setup-node cache and Dependabot probes in a SHA-256 repository.",
+  "license": "MIT",
+  "dependencies": {
+    "is-number": "6.0.0"
+  }
+}
