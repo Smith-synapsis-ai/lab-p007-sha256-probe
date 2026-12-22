@@ -91,6 +91,13 @@ for pid, jname in EXPECTED.items():
             "upstream": [], "qnighy": None, "runner": "ubuntu-24.04", "git_version": None, "checked_at": now(),
         }
     rec["run_url"] = job["html_url"] if job and job.get("html_url") else RUN_URL
+    if job and rec.get("status") in ("fail", "partial") and "Error line:" not in rec.get("evidence", ""):
+        st, ann = api("GET", f"repos/{REPO}/check-runs/{job['id']}/annotations")
+        if st == 200:
+            lines = [a.get("message", "").strip().replace("\n", " ") for a in ann if a.get("annotation_level") == "failure"]
+            lines = [l for l in lines if l and "probe status is fail" not in l and not l.startswith("Process completed with exit code")]
+            if lines:
+                rec["evidence"] = (rec["evidence"].rstrip() + f' Error line: "{lines[0][:300]}"').strip()
     out.append(rec)
 extra = sorted(set(records) - set(EXPECTED))
 for pid in extra:

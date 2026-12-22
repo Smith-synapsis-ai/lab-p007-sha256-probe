@@ -500,6 +500,9 @@ probe("action/dorny-paths-filter", "dorny/paths-filter", "https://github.com/dor
     $R eq "filter 'workflows' matched" "${{ steps.pf.outputs.workflows }}" true --main
     $R eq "filter 'gocmd' matched" "${{ steps.pf.outputs.gocmd }}" true --main
     $R eq "filter 'nothing' did not match" "${{ steps.pf.outputs.nothing }}" false --main
+    if [ "${{ steps.pfname.outcome }}" = success ] && [ "${{ steps.pf.outcome }}" != success ]; then
+      $R note "The same two commits given as names (tag probe-root, branch main) work; given as 64-char SHAs the action stops, because isGitSha() in src/git.ts only accepts 40 characters."
+    fi
 """)
 
 # ---------------------------------------------------------------- docker
