@@ -21,7 +21,8 @@ jobs:
       P_KIND: platform
       P_CATEGORY: GitHub platform
       P_HOMEPAGE: https://docs.github.com/en/actions/sharing-automations/reusing-workflows
-      P_VERSION: github.com (Actions)
+      P_VERSION: github.com (Actions runner)
+      P_QNIGHY: categories/hosting-services/github.md
       P_TESTED: "Calls a reusable workflow stored in this SHA-256 repo with `uses: owner/repo/.github/workflows/x.yml@<64-char commit SHA>` and checks that it runs with the inputs it was given."
     steps:
       - name: fetch rec.py

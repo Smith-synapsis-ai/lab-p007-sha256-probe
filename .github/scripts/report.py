@@ -88,7 +88,7 @@ for pid, jname in EXPECTED.items():
             "evidence": f"Synthesized by the report job: job '{jname}' concluded '{concl}' without uploading a result record."
                         + (f" Job annotation: {msgs[0][:400]}" if msgs else ""),
             "checks": [{"name": "job wrote a result record", "ok": False, "detail": f"job conclusion {concl}"}],
-            "upstream": [], "qnighy": None, "runner": "ubuntu-24.04", "git_version": None, "checked_at": now(),
+            "upstream": [], "qnighy": "categories/hosting-services/github.md" if pid.startswith("platform/") else None, "runner": "ubuntu-24.04", "git_version": None, "checked_at": now(),
         }
     rec["run_url"] = job["html_url"] if job and job.get("html_url") else RUN_URL
     if job and rec.get("status") in ("fail", "partial") and "Error line:" not in rec.get("evidence", ""):
@@ -154,7 +154,7 @@ push_rec = {
     "kind": "platform", "category": "GitHub platform", "homepage": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication",
     "subject_version": f"github.com ({now()[:10]}), git {git_version()}", "status": "pass",
     "tested": "From the actions/checkout SHA-256 checkout, creates an orphan commit and force-pushes it to the `results` branch with the GITHUB_TOKEN, then checks the remote ref equals the local commit.",
-    "evidence": "", "checks": checks, "upstream": [], "qnighy": None,
+    "evidence": "", "checks": checks, "upstream": [], "qnighy": "categories/hosting-services/github.md",
     "run_url": report_job["html_url"] if report_job else RUN_URL, "runner": "ubuntu-24.04", "git_version": git_version(), "checked_at": now(),
 }
 

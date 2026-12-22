@@ -741,7 +741,7 @@ probe("platform/actions-uses-tag", "uses: owner/repo/path@<tag>", "https://docs.
 
 probe("action/pre-commit-action", "pre-commit/action", "https://github.com/pre-commit/action",
       "Runs pre-commit/action (pre-commit run --all-files) in this SHA-256 repo with three pre-commit-hooks hooks and a local hook that asserts the object format is sha256.",
-      action="pre-commit/action@v3.0.1", steps=r"""
+      action="pre-commit/action@v3.0.1", qnighy="categories/local-tools/pre-commit.md", steps=r"""
 - uses: actions/checkout@v7
 - uses: actions/setup-python@v7
   with:
@@ -893,7 +893,8 @@ def env_block(p):
            "P_HOMEPAGE": p["homepage"], "P_TESTED": p["tested"], "P_MAINFAIL": p["mainfail"]}
     if p["version"]: env["P_VERSION"] = p["version"]
     if p["upstream"]: env["P_UPSTREAM"] = " ".join(p["upstream"])
-    if p["qnighy"]: env["P_QNIGHY"] = p["qnighy"]
+    q = p["qnighy"] or ("categories/hosting-services/github.md" if p["kind"] == "platform" else None)
+    if q: env["P_QNIGHY"] = q
     return "\n".join(f"{k}: {json.dumps(v)}" for k, v in env.items())
 
 def emit_job(p):

@@ -1441,6 +1441,7 @@ jobs:
       P_TESTED: "Runs a composite action from this SHA-256 repo by local path (`uses: ./.github/actions/hello`) and checks its outputs."
       P_MAINFAIL: "fail"
       P_VERSION: "github.com (Actions runner)"
+      P_QNIGHY: "categories/hosting-services/github.md"
     steps:
       - name: fetch rec.py
         run: |
@@ -1489,6 +1490,7 @@ jobs:
       P_MAINFAIL: "fail"
       P_VERSION: "github.com (Actions runner)"
       P_UPSTREAM: "https://github.com/github/gh-aw/issues/86488"
+      P_QNIGHY: "categories/hosting-services/github.md"
     steps:
       - name: fetch rec.py
         run: |
@@ -1536,6 +1538,7 @@ jobs:
       P_TESTED: "Runs the same composite action from this SHA-256 repo by an annotated tag (`@probe-pin-v1`) and checks it ran from that ref."
       P_MAINFAIL: "fail"
       P_VERSION: "github.com (Actions runner)"
+      P_QNIGHY: "categories/hosting-services/github.md"
     steps:
       - name: fetch rec.py
         run: |
@@ -1582,6 +1585,7 @@ jobs:
       P_HOMEPAGE: "https://github.com/pre-commit/action"
       P_TESTED: "Runs pre-commit/action (pre-commit run --all-files) in this SHA-256 repo with three pre-commit-hooks hooks and a local hook that asserts the object format is sha256."
       P_MAINFAIL: "fail"
+      P_QNIGHY: "categories/local-tools/pre-commit.md"
     steps:
       - name: fetch rec.py
         run: |
@@ -1633,6 +1637,7 @@ jobs:
       P_HOMEPAGE: "https://docs.github.com/en/rest/git"
       P_TESTED: "Creates a blob, tree, commit and branch through the REST Git data API with 64-char IDs, updates the ref, reads the commit back and runs compare with full, 12-char and 7-char SHAs, then deletes the branch."
       P_MAINFAIL: "fail"
+      P_QNIGHY: "categories/hosting-services/github.md"
     steps:
       - name: fetch rec.py
         run: |
@@ -1696,6 +1701,7 @@ jobs:
       P_HOMEPAGE: "https://docs.github.com/en/graphql"
       P_TESTED: "Queries the GraphQL API with 64-char oids: repository.object(oid:) for HEAD and the root commit, commit history, tree oid and abbreviatedOid."
       P_MAINFAIL: "fail"
+      P_QNIGHY: "categories/hosting-services/github.md"
     steps:
       - name: fetch rec.py
         run: |
@@ -1750,6 +1756,7 @@ jobs:
       P_HOMEPAGE: "https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives"
       P_TESTED: "Downloads README.md from raw.githubusercontent.com at the 64-char SHA, the tar.gz and zip archives from codeload at that SHA, and the commit's .patch and .diff, and checks each names the full SHA."
       P_MAINFAIL: "fail"
+      P_QNIGHY: "categories/hosting-services/github.md"
     steps:
       - name: fetch rec.py
         run: |
@@ -1806,6 +1813,7 @@ jobs:
       P_HOMEPAGE: "https://github.com/cli/cli"
       P_TESTED: "Runs common gh commands against this SHA-256 repo (gh api commits, gh run view/list, gh pr list, gh release list/view, gh browse) and checks the SHAs they print are the full 64 characters."
       P_MAINFAIL: "fail"
+      P_QNIGHY: "categories/hosting-services/github.md"
     steps:
       - name: fetch rec.py
         run: |
@@ -1859,6 +1867,7 @@ jobs:
       P_HOMEPAGE: "https://docs.github.com/en/code-security/dependabot/dependabot-version-updates"
       P_TESTED: "Looks for a Dependabot version-update PR for the deliberately old npm dependency (is-number 6.0.0, .github/dependabot.yml daily) and checks its head SHA is 64 hex; also looks at Dependabot's own job runs."
       P_MAINFAIL: "fail"
+      P_QNIGHY: "categories/hosting-services/github.md"
     steps:
       - name: fetch rec.py
         run: |
