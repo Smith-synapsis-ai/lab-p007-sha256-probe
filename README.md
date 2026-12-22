@@ -6,7 +6,7 @@ The repository exists to answer one question every day: **which GitHub Actions a
 
 ## How it works
 
-- [`.github/workflows/probe.yml`](.github/workflows/probe.yml) runs daily at 05:43 UTC (and on manual dispatch). It has one job per probe, named `probe <id>` (for example `probe action/actions-checkout`).
+- [`.github/workflows/probe.yml`](.github/workflows/probe.yml) runs daily at 05:43 UTC (and on manual dispatch); a second slot at 10:13 UTC runs only if that day's results are missing, because GitHub can delay or drop scheduled runs. It has one job per probe, named `probe <id>` (for example `probe action/actions-checkout`).
 - Each job really uses the Action or feature in this repo and checks the result explicitly (HEAD is 64 hex and equals `GITHUB_SHA`, the API returns the same object, the PR / release / commit exists with the right 64-char SHA, and so on).
 - Each job writes one result record (schema 1) and uploads it as an artifact; a final `report` job collects them and force-pushes **`actions.json`** to the orphan branch **`results`**.
 - Write probes clean up after themselves (probe PRs are closed, probe branches deleted, only the latest few `probe-rel-*` releases are kept).

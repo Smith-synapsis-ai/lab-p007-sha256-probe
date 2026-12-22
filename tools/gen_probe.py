@@ -13,6 +13,7 @@ PIN = "f4fb9e4d69dd68b35526369e59296ee706fcae007c717c2dca829783e30d6656"    # co
 RPIN = "17a72b8fb26d3d1dd3c5b091147ccf0482bc714610a522da06ab5ab2d2eaa3fd"   # first commit with a valid reusable-hello.yml
 REPO = "Smith-synapsis-ai/lab-p007-sha256-probe"
 RUNS_ON = "ubuntu-24.04"
+SECOND_SLOT = "13 10 * * *"   # exits early when today's results exist (see the gate job)
 GIT_ID = 'git config --global user.name "Smith (AI agent, Synapsis Analytics)"; git config --global user.email "smith+lab@synapsis-analytics.com"'
 
 P = []
@@ -939,8 +940,13 @@ def emit_job(p):
   run: python3 "$RUNNER_TEMP/rec.py" verdict
 """
     out = f"  {job_key(p['id'])}:\n    name: probe {p['id']}\n    runs-on: {RUNS_ON}\n    timeout-minutes: 20\n"
-    if p["extra"]:
-        out += ind(p["extra"], 4) + "\n"
+    extra = p["extra"]
+    if "needs: [" in extra:  # every probe also waits for the gate job
+        extra = extra.replace("needs: [", "needs: [gate, ", 1)
+    else:
+        extra = ("needs: [gate]\n" + extra).rstrip("\n")
+    out += "    if: needs.gate.outputs.run == 'true'\n"
+    out += ind(extra, 4) + "\n"
     out += "    permissions:\n" + ind(perms_s, 6) + "\n"
     out += "    env:\n" + ind(env_block(p), 6) + "\n"
     out += "    steps:\n" + ind(head + steps + tail, 6)
@@ -952,6 +958,8 @@ def main():
     jobs = [emit_job(p) for p in P]
     jobs.append(f"""  {job_key(REUSABLE_ID)}:
     name: probe {REUSABLE_ID}
+    needs: [gate]
+    if: needs.gate.outputs.run == 'true'
     permissions:
       contents: read
     uses: {REPO}/.github/workflows/reusable-hello.yml@{RPIN}
@@ -964,8 +972,8 @@ def main():
     needs = [job_key(p["id"]) for p in P] + [job_key(REUSABLE_ID)]
     report = f"""  report:
     name: report
-    needs: [{", ".join(needs)}]
-    if: always()
+    needs: [{", ".join(["gate"] + needs)}]
+    if: always() && needs.gate.outputs.run == 'true'
     runs-on: {RUNS_ON}
     timeout-minutes: 15
     permissions:
@@ -991,6 +999,9 @@ name: probe
 on:
   schedule:
     - cron: '43 5 * * *'
+    # Safeguard: GitHub can delay or drop scheduled runs. This later slot stops early
+    # (job `gate`) when today's results are already on the results branch.
+    - cron: '{SECOND_SLOT}'
   workflow_dispatch:
 permissions:
   contents: read
@@ -1001,7 +1012,32 @@ env:
   GH_TOKEN: ${{{{ github.token }}}}
 jobs:
 """
-    pathlib.Path(".github/workflows/probe.yml").write_text(header + "\n".join(jobs) + "\n" + report)
+    gate = f"""  gate:
+    name: gate
+    runs-on: {RUNS_ON}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      run: ${{{{ steps.gate.outputs.run }}}}
+    steps:
+      - id: gate
+        name: second slot only - are today's results already published?
+        env:
+          SLOT: ${{{{ github.event.schedule }}}}
+        run: |
+          run=true
+          if [ "$SLOT" = '{SECOND_SLOT}' ]; then
+            # Any doubt (API error, no file) means: run.
+            last=$(gh api "repos/$GITHUB_REPOSITORY/contents/actions.json?ref=results" -H 'Accept: application/vnd.github.raw' 2>/dev/null | jq -r '.finished_at // empty' 2>/dev/null || true)
+            if [ "${{last:0:10}}" = "$(date -u +%F)" ]; then
+              run=false
+              echo "::notice::Today's results already exist (finished $last); this second slot has nothing to do."
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+"""
+    pathlib.Path(".github/workflows/probe.yml").write_text(header + gate + "\n" + "\n".join(jobs) + "\n" + report)
     print(f"wrote {len(P) + 1} probe jobs + report")
 
 if __name__ == "__main__":

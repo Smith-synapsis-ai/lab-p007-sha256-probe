@@ -5,6 +5,9 @@ name: probe
 on:
   schedule:
     - cron: '43 5 * * *'
+    # Safeguard: GitHub can delay or drop scheduled runs. This later slot stops early
+    # (job `gate`) when today's results are already on the results branch.
+    - cron: '13 10 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,10 +17,37 @@ concurrency:
 env:
   GH_TOKEN: ${{ github.token }}
 jobs:
+  gate:
+    name: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - id: gate
+        name: second slot only - are today's results already published?
+        env:
+          SLOT: ${{ github.event.schedule }}
+        run: |
+          run=true
+          if [ "$SLOT" = '13 10 * * *' ]; then
+            # Any doubt (API error, no file) means: run.
+            last=$(gh api "repos/$GITHUB_REPOSITORY/contents/actions.json?ref=results" -H 'Accept: application/vnd.github.raw' 2>/dev/null | jq -r '.finished_at // empty' 2>/dev/null || true)
+            if [ "${last:0:10}" = "$(date -u +%F)" ]; then
+              run=false
+              echo "::notice::Today's results already exist (finished $last); this second slot has nothing to do."
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
   probe_action_actions-checkout:
     name: probe action/actions-checkout
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
     env:
@@ -72,6 +102,8 @@ jobs:
     name: probe action/actions-checkout-full-history
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
     env:
@@ -129,6 +161,8 @@ jobs:
     name: probe action/actions-checkout-ref-sha
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
     env:
@@ -182,6 +216,8 @@ jobs:
     name: probe action/actions-checkout-submodules
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
     env:
@@ -235,6 +271,8 @@ jobs:
     name: probe action/actions-checkout-sparse-partial
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
     env:
@@ -291,6 +329,8 @@ jobs:
     name: probe action/actions-checkout-push
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: write
     env:
@@ -346,6 +386,8 @@ jobs:
     name: probe action/actions-setup-node-npm-cache
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
     env:
@@ -398,7 +440,8 @@ jobs:
     name: probe action/actions-setup-node-npm-cache-restore
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    needs: [probe_action_actions-setup-node-npm-cache]
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate, probe_action_actions-setup-node-npm-cache]
     permissions:
       contents: read
     env:
@@ -450,6 +493,8 @@ jobs:
     name: probe action/actions-setup-python-pip-cache
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
     env:
@@ -502,6 +547,8 @@ jobs:
     name: probe action/actions-setup-go-vcs-stamp
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
     env:
@@ -558,6 +605,8 @@ jobs:
     name: probe action/actions-cache
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
       actions: write
@@ -623,6 +672,8 @@ jobs:
     name: probe action/actions-upload-download-artifact
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
       actions: read
@@ -685,6 +736,8 @@ jobs:
     name: probe action/actions-github-script
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
       statuses: write
@@ -757,6 +810,8 @@ jobs:
     name: probe action/peter-evans-create-pull-request
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: write
       pull-requests: write
@@ -821,6 +876,8 @@ jobs:
     name: probe action/softprops-action-gh-release
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: write
     env:
@@ -884,6 +941,8 @@ jobs:
     name: probe action/stefanzweifel-git-auto-commit-action
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: write
     env:
@@ -944,6 +1003,8 @@ jobs:
     name: probe action/tj-actions-changed-files
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
     env:
@@ -1000,6 +1061,8 @@ jobs:
     name: probe action/dorny-paths-filter
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
     env:
@@ -1075,6 +1138,8 @@ jobs:
     name: probe action/docker-build-push-action
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
     env:
@@ -1140,6 +1205,8 @@ jobs:
     name: probe action/github-codeql-action-analyze
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
       security-events: write
@@ -1210,6 +1277,8 @@ jobs:
     name: probe action/github-codeql-action-upload-sarif
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
       security-events: write
@@ -1279,6 +1348,8 @@ jobs:
     name: probe action/actions-deploy-pages
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     environment:
       name: github-pages
       url: ${{ steps.dep.outputs.page_url }}
@@ -1373,6 +1444,8 @@ jobs:
     name: probe action/actions-attest-build-provenance
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
       id-token: write
@@ -1444,6 +1517,8 @@ jobs:
     name: probe platform/actions-uses-local
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
     env:
@@ -1492,6 +1567,8 @@ jobs:
     name: probe platform/actions-uses-pin-64
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
     env:
@@ -1541,6 +1618,8 @@ jobs:
     name: probe platform/actions-uses-tag
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
     env:
@@ -1589,6 +1668,8 @@ jobs:
     name: probe action/pre-commit-action
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
     env:
@@ -1641,6 +1722,8 @@ jobs:
     name: probe platform/rest-git-data
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: write
     env:
@@ -1705,6 +1788,8 @@ jobs:
     name: probe platform/graphql-object-oid
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
     env:
@@ -1760,6 +1845,8 @@ jobs:
     name: probe platform/raw-codeload-patch
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
     env:
@@ -1815,6 +1902,8 @@ jobs:
     name: probe platform/gh-cli
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
       actions: read
@@ -1869,6 +1958,8 @@ jobs:
     name: probe platform/dependabot-version-updates
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    if: needs.gate.outputs.run == 'true'
+    needs: [gate]
     permissions:
       contents: read
       pull-requests: read
@@ -1928,6 +2019,8 @@ jobs:
 
   probe_platform_actions-reusable-workflow-pin-64:
     name: probe platform/actions-reusable-workflow-pin-64
+    needs: [gate]
+    if: needs.gate.outputs.run == 'true'
     permissions:
       contents: read
     uses: Smith-synapsis-ai/lab-p007-sha256-probe/.github/workflows/reusable-hello.yml@17a72b8fb26d3d1dd3c5b091147ccf0482bc714610a522da06ab5ab2d2eaa3fd
@@ -1937,8 +2030,8 @@ jobs:
 
   report:
     name: report
-    needs: [probe_action_actions-checkout, probe_action_actions-checkout-full-history, probe_action_actions-checkout-ref-sha, probe_action_actions-checkout-submodules, probe_action_actions-checkout-sparse-partial, probe_action_actions-checkout-push, probe_action_actions-setup-node-npm-cache, probe_action_actions-setup-node-npm-cache-restore, probe_action_actions-setup-python-pip-cache, probe_action_actions-setup-go-vcs-stamp, probe_action_actions-cache, probe_action_actions-upload-download-artifact, probe_action_actions-github-script, probe_action_peter-evans-create-pull-request, probe_action_softprops-action-gh-release, probe_action_stefanzweifel-git-auto-commit-action, probe_action_tj-actions-changed-files, probe_action_dorny-paths-filter, probe_action_docker-build-push-action, probe_action_github-codeql-action-analyze, probe_action_github-codeql-action-upload-sarif, probe_action_actions-deploy-pages, probe_action_actions-attest-build-provenance, probe_platform_actions-uses-local, probe_platform_actions-uses-pin-64, probe_platform_actions-uses-tag, probe_action_pre-commit-action, probe_platform_rest-git-data, probe_platform_graphql-object-oid, probe_platform_raw-codeload-patch, probe_platform_gh-cli, probe_platform_dependabot-version-updates, probe_platform_actions-reusable-workflow-pin-64]
-    if: always()
+    needs: [gate, probe_action_actions-checkout, probe_action_actions-checkout-full-history, probe_action_actions-checkout-ref-sha, probe_action_actions-checkout-submodules, probe_action_actions-checkout-sparse-partial, probe_action_actions-checkout-push, probe_action_actions-setup-node-npm-cache, probe_action_actions-setup-node-npm-cache-restore, probe_action_actions-setup-python-pip-cache, probe_action_actions-setup-go-vcs-stamp, probe_action_actions-cache, probe_action_actions-upload-download-artifact, probe_action_actions-github-script, probe_action_peter-evans-create-pull-request, probe_action_softprops-action-gh-release, probe_action_stefanzweifel-git-auto-commit-action, probe_action_tj-actions-changed-files, probe_action_dorny-paths-filter, probe_action_docker-build-push-action, probe_action_github-codeql-action-analyze, probe_action_github-codeql-action-upload-sarif, probe_action_actions-deploy-pages, probe_action_actions-attest-build-provenance, probe_platform_actions-uses-local, probe_platform_actions-uses-pin-64, probe_platform_actions-uses-tag, probe_action_pre-commit-action, probe_platform_rest-git-data, probe_platform_graphql-object-oid, probe_platform_raw-codeload-patch, probe_platform_gh-cli, probe_platform_dependabot-version-updates, probe_platform_actions-reusable-workflow-pin-64]
+    if: always() && needs.gate.outputs.run == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
