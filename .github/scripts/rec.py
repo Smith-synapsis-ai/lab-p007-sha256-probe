@@ -66,6 +66,8 @@ def resolve_action(spec):
     target = peeled.get(major)
     if not target:
         return major
+    if re.match(r"^v?\d+\.\d+\.\d+$", major):
+        return major
     cands = [t for t, sh in peeled.items() if sh == target and t != major and t.startswith(major + ".")]
     if not cands:
         cands = [t for t, sh in peeled.items() if sh == target and t != major and re.match(r"^v?\d+\.\d+", t)]

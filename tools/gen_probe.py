@@ -94,6 +94,51 @@ probe("action/actions-checkout-ref-sha", "actions/checkout (ref: 64-char SHA)", 
     $R run "git fsck" -- git fsck --no-progress
 """)
 
+probe("action/actions-checkout-submodules", "actions/checkout (submodules: true)", "https://github.com/actions/checkout",
+      "Checks out a branch whose tree has a SHA-256 submodule (gitlink) with `submodules: true` and checks the submodule HEAD equals the 64-char gitlink.",
+      action="actions/checkout@v7", steps=r"""
+- uses: actions/checkout@v7
+  id: co
+  continue-on-error: true
+  with:
+    ref: fixture/submodule
+    submodules: true
+- name: probe
+  id: probe
+  run: |
+    R="python3 $RUNNER_TEMP/rec.py"
+    $R check "checkout step succeeded" "${{ steps.co.outcome == 'success' }}" "outcome ${{ steps.co.outcome }}" --main
+    GL=$(git ls-tree HEAD sub 2>&1 | awk '{print $3}')
+    $R hex64 "gitlink in the tree is 64 hex" "$GL" --main
+    $R eq "submodule HEAD equals the gitlink" "$(git -C sub rev-parse HEAD 2>&1)" "$GL" --main
+    $R eq "submodule object format is sha256" "$(git -C sub rev-parse --show-object-format 2>&1)" sha256
+    $R run "git submodule status" -- git submodule status
+""")
+
+probe("action/actions-checkout-sparse-partial", "actions/checkout (sparse-checkout + filter: blob:none)", "https://github.com/actions/checkout",
+      "Makes a blobless partial clone with a sparse checkout of one folder, checks only that folder is present, and fetches a missing blob on demand from the promisor remote.",
+      action="actions/checkout@v7", steps=r"""
+- uses: actions/checkout@v7
+  id: co
+  continue-on-error: true
+  with:
+    fetch-depth: 0
+    filter: blob:none
+    sparse-checkout: gocmd
+    sparse-checkout-cone-mode: true
+- name: probe
+  id: probe
+  run: |
+    R="python3 $RUNNER_TEMP/rec.py"
+    $R check "checkout step succeeded" "${{ steps.co.outcome == 'success' }}" "outcome ${{ steps.co.outcome }}" --main
+    $R eq "HEAD equals GITHUB_SHA" "$(git rev-parse HEAD 2>&1)" "$GITHUB_SHA" --main
+    $R eq "remote is a promisor (partial clone)" "$(git config --get remote.origin.promisor)" true
+    $R check "sparse: gocmd/main.go present, src/index.js absent" "$( [ -f gocmd/main.go ] && [ ! -e src/index.js ] && echo true || echo false)" "$(ls | tr '\n' ' ')" --main
+    MISS=$(git rev-list --objects --all --missing=print 2>/dev/null | grep -c '^?' || true)
+    $R check "some blobs are missing before lazy fetch" "$( [ "${MISS:-0}" -gt 0 ] && echo true || echo false)" "$MISS missing objects"
+    $R eq "lazy fetch of an old blob (README.md at root commit)" "$(git show __ROOT__:README.md 2>&1 | head -1)" "# lab-p006-sha256-probe" --main
+""")
+
 probe("action/actions-checkout-push", "actions/checkout + git push", "https://github.com/actions/checkout",
       "Commits on a new probe branch and pushes it with the credentials persisted by actions/checkout, checks the branch head via the API, then deletes the branch with git push --delete.",
       action="actions/checkout@v7", perms={"contents": "write"}, steps=r"""
@@ -418,7 +463,7 @@ probe("action/tj-actions-changed-files", "tj-actions/changed-files", "https://gi
 """)
 
 probe("action/dorny-paths-filter", "dorny/paths-filter", "https://github.com/dorny/paths-filter",
-      "Runs paths-filter with base = the 64-char root SHA and ref = HEAD and checks which filters match (workflows and gocmd changed, a missing path did not).",
+      "Runs paths-filter with base = the 64-char root SHA and ref = HEAD (as push events do with the before SHA) and checks which filters match; a control run passes the same base as a tag name.",
       action="dorny/paths-filter@v4", steps=r"""
 - uses: actions/checkout@v7
   with:
@@ -437,10 +482,20 @@ probe("action/dorny-paths-filter", "dorny/paths-filter", "https://github.com/dor
         - 'gocmd/**'
       nothing:
         - 'does-not-exist/**'
+- uses: dorny/paths-filter@v4
+  id: pfname
+  continue-on-error: true
+  with:
+    base: probe-root
+    ref: ${{ github.sha }}
+    filters: |
+      workflows:
+        - '.github/**'
 - name: probe
   id: probe
   run: |
     R="python3 $RUNNER_TEMP/rec.py"
+    $R check "control: same diff with base given as a tag name (probe-root) works" "${{ steps.pfname.outcome == 'success' && steps.pfname.outputs.workflows == 'true' }}" "outcome ${{ steps.pfname.outcome }}, workflows=${{ steps.pfname.outputs.workflows }}"
     $R check "paths-filter step succeeded" "${{ steps.pf.outcome == 'success' }}" "outcome ${{ steps.pf.outcome }}, changes ${{ steps.pf.outputs.changes }}" --main
     $R eq "filter 'workflows' matched" "${{ steps.pf.outputs.workflows }}" true --main
     $R eq "filter 'gocmd' matched" "${{ steps.pf.outputs.gocmd }}" true --main
@@ -806,7 +861,7 @@ probe("platform/dependabot-version-updates", "Dependabot version updates (npm)",
     export GH_REPO=$GITHUB_REPOSITORY
     PRS=$(gh pr list --state all --author app/dependabot --limit 10 --json number,headRefOid,title,state 2>&1)
     echo "$PRS"
-    RUNS=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=100" --jq '[.workflow_runs[] | select(.name|test("[Dd]ependabot")) | "\(.name): \(.conclusion // .status) \(.html_url)"] | .[0:3] | join(" | ")' 2>&1)
+    RUNS=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=100" --jq '[.workflow_runs[] | select((.path // "")|test("dependabot")) | "\(.name): \(.conclusion // .status) \(.html_url)"] | .[0:3] | join(" | ")' 2>&1)
     echo "Dependabot runs: $RUNS"
     $R note "Dependabot job runs seen: ${RUNS:-none}."
     N=$(echo "$PRS" | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))' 2>/dev/null || echo 0)

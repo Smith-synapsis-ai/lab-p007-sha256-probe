@@ -178,6 +178,115 @@ jobs:
         if: always()
         run: python3 "$RUNNER_TEMP/rec.py" verdict
 
+  probe_action_actions-checkout-submodules:
+    name: probe action/actions-checkout-submodules
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      P_ID: "action/actions-checkout-submodules"
+      P_NAME: "actions/checkout (submodules: true)"
+      P_KIND: "action"
+      P_CATEGORY: "GitHub Actions"
+      P_HOMEPAGE: "https://github.com/actions/checkout"
+      P_TESTED: "Checks out a branch whose tree has a SHA-256 submodule (gitlink) with `submodules: true` and checks the submodule HEAD equals the 64-char gitlink."
+      P_MAINFAIL: "fail"
+    steps:
+      - name: fetch rec.py
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/.github/scripts/rec.py?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/rec.py"
+      - name: resolve version
+        run: |
+          python3 "$RUNNER_TEMP/rec.py" action actions/checkout@v7
+      - uses: actions/checkout@v7
+        id: co
+        continue-on-error: true
+        with:
+          ref: fixture/submodule
+          submodules: true
+      - name: probe
+        id: probe
+        run: |
+          R="python3 $RUNNER_TEMP/rec.py"
+          $R check "checkout step succeeded" "${{ steps.co.outcome == 'success' }}" "outcome ${{ steps.co.outcome }}" --main
+          GL=$(git ls-tree HEAD sub 2>&1 | awk '{print $3}')
+          $R hex64 "gitlink in the tree is 64 hex" "$GL" --main
+          $R eq "submodule HEAD equals the gitlink" "$(git -C sub rev-parse HEAD 2>&1)" "$GL" --main
+          $R eq "submodule object format is sha256" "$(git -C sub rev-parse --show-object-format 2>&1)" sha256
+          $R run "git submodule status" -- git submodule status
+      - name: record
+        if: always()
+        env:
+          P_STEP_OUTCOME: ${{ job.status }}
+        run: python3 "$RUNNER_TEMP/rec.py" finish
+      - name: upload record
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: result-action__actions-checkout-submodules
+          path: ${{ runner.temp }}/result/result.json
+          retention-days: 14
+      - name: verdict
+        if: always()
+        run: python3 "$RUNNER_TEMP/rec.py" verdict
+
+  probe_action_actions-checkout-sparse-partial:
+    name: probe action/actions-checkout-sparse-partial
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      P_ID: "action/actions-checkout-sparse-partial"
+      P_NAME: "actions/checkout (sparse-checkout + filter: blob:none)"
+      P_KIND: "action"
+      P_CATEGORY: "GitHub Actions"
+      P_HOMEPAGE: "https://github.com/actions/checkout"
+      P_TESTED: "Makes a blobless partial clone with a sparse checkout of one folder, checks only that folder is present, and fetches a missing blob on demand from the promisor remote."
+      P_MAINFAIL: "fail"
+    steps:
+      - name: fetch rec.py
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/.github/scripts/rec.py?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/rec.py"
+      - name: resolve version
+        run: |
+          python3 "$RUNNER_TEMP/rec.py" action actions/checkout@v7
+      - uses: actions/checkout@v7
+        id: co
+        continue-on-error: true
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: gocmd
+          sparse-checkout-cone-mode: true
+      - name: probe
+        id: probe
+        run: |
+          R="python3 $RUNNER_TEMP/rec.py"
+          $R check "checkout step succeeded" "${{ steps.co.outcome == 'success' }}" "outcome ${{ steps.co.outcome }}" --main
+          $R eq "HEAD equals GITHUB_SHA" "$(git rev-parse HEAD 2>&1)" "$GITHUB_SHA" --main
+          $R eq "remote is a promisor (partial clone)" "$(git config --get remote.origin.promisor)" true
+          $R check "sparse: gocmd/main.go present, src/index.js absent" "$( [ -f gocmd/main.go ] && [ ! -e src/index.js ] && echo true || echo false)" "$(ls | tr '\n' ' ')" --main
+          MISS=$(git rev-list --objects --all --missing=print 2>/dev/null | grep -c '^?' || true)
+          $R check "some blobs are missing before lazy fetch" "$( [ "${MISS:-0}" -gt 0 ] && echo true || echo false)" "$MISS missing objects"
+          $R eq "lazy fetch of an old blob (README.md at root commit)" "$(git show f574b8a0c8395b802bb62c5b75825cd2463ba8df7e52010ff4cd5789f4f4d632:README.md 2>&1 | head -1)" "# lab-p006-sha256-probe" --main
+      - name: record
+        if: always()
+        env:
+          P_STEP_OUTCOME: ${{ job.status }}
+        run: python3 "$RUNNER_TEMP/rec.py" finish
+      - name: upload record
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: result-action__actions-checkout-sparse-partial
+          path: ${{ runner.temp }}/result/result.json
+          retention-days: 14
+      - name: verdict
+        if: always()
+        run: python3 "$RUNNER_TEMP/rec.py" verdict
+
   probe_action_actions-checkout-push:
     name: probe action/actions-checkout-push
     runs-on: ubuntu-24.04
@@ -899,7 +1008,7 @@ jobs:
       P_KIND: "action"
       P_CATEGORY: "GitHub Actions"
       P_HOMEPAGE: "https://github.com/dorny/paths-filter"
-      P_TESTED: "Runs paths-filter with base = the 64-char root SHA and ref = HEAD and checks which filters match (workflows and gocmd changed, a missing path did not)."
+      P_TESTED: "Runs paths-filter with base = the 64-char root SHA and ref = HEAD (as push events do with the before SHA) and checks which filters match; a control run passes the same base as a tag name."
       P_MAINFAIL: "fail"
     steps:
       - name: fetch rec.py
@@ -925,10 +1034,20 @@ jobs:
               - 'gocmd/**'
             nothing:
               - 'does-not-exist/**'
+      - uses: dorny/paths-filter@v4
+        id: pfname
+        continue-on-error: true
+        with:
+          base: probe-root
+          ref: ${{ github.sha }}
+          filters: |
+            workflows:
+              - '.github/**'
       - name: probe
         id: probe
         run: |
           R="python3 $RUNNER_TEMP/rec.py"
+          $R check "control: same diff with base given as a tag name (probe-root) works" "${{ steps.pfname.outcome == 'success' && steps.pfname.outputs.workflows == 'true' }}" "outcome ${{ steps.pfname.outcome }}, workflows=${{ steps.pfname.outputs.workflows }}"
           $R check "paths-filter step succeeded" "${{ steps.pf.outcome == 'success' }}" "outcome ${{ steps.pf.outcome }}, changes ${{ steps.pf.outputs.changes }}" --main
           $R eq "filter 'workflows' matched" "${{ steps.pf.outputs.workflows }}" true --main
           $R eq "filter 'gocmd' matched" "${{ steps.pf.outputs.gocmd }}" true --main
@@ -1752,7 +1871,7 @@ jobs:
           export GH_REPO=$GITHUB_REPOSITORY
           PRS=$(gh pr list --state all --author app/dependabot --limit 10 --json number,headRefOid,title,state 2>&1)
           echo "$PRS"
-          RUNS=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=100" --jq '[.workflow_runs[] | select(.name|test("[Dd]ependabot")) | "\(.name): \(.conclusion // .status) \(.html_url)"] | .[0:3] | join(" | ")' 2>&1)
+          RUNS=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=100" --jq '[.workflow_runs[] | select((.path // "")|test("dependabot")) | "\(.name): \(.conclusion // .status) \(.html_url)"] | .[0:3] | join(" | ")' 2>&1)
           echo "Dependabot runs: $RUNS"
           $R note "Dependabot job runs seen: ${RUNS:-none}."
           N=$(echo "$PRS" | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))' 2>/dev/null || echo 0)
@@ -1792,7 +1911,7 @@ jobs:
 
   report:
     name: report
-    needs: [probe_action_actions-checkout, probe_action_actions-checkout-full-history, probe_action_actions-checkout-ref-sha, probe_action_actions-checkout-push, probe_action_actions-setup-node-npm-cache, probe_action_actions-setup-node-npm-cache-restore, probe_action_actions-setup-python-pip-cache, probe_action_actions-setup-go-vcs-stamp, probe_action_actions-cache, probe_action_actions-upload-download-artifact, probe_action_actions-github-script, probe_action_peter-evans-create-pull-request, probe_action_softprops-action-gh-release, probe_action_stefanzweifel-git-auto-commit-action, probe_action_tj-actions-changed-files, probe_action_dorny-paths-filter, probe_action_docker-build-push-action, probe_action_github-codeql-action-analyze, probe_action_github-codeql-action-upload-sarif, probe_action_actions-deploy-pages, probe_action_actions-attest-build-provenance, probe_platform_actions-uses-local, probe_platform_actions-uses-pin-64, probe_platform_actions-uses-tag, probe_action_pre-commit-action, probe_platform_rest-git-data, probe_platform_graphql-object-oid, probe_platform_raw-codeload-patch, probe_platform_gh-cli, probe_platform_dependabot-version-updates, probe_platform_actions-reusable-workflow-pin-64]
+    needs: [probe_action_actions-checkout, probe_action_actions-checkout-full-history, probe_action_actions-checkout-ref-sha, probe_action_actions-checkout-submodules, probe_action_actions-checkout-sparse-partial, probe_action_actions-checkout-push, probe_action_actions-setup-node-npm-cache, probe_action_actions-setup-node-npm-cache-restore, probe_action_actions-setup-python-pip-cache, probe_action_actions-setup-go-vcs-stamp, probe_action_actions-cache, probe_action_actions-upload-download-artifact, probe_action_actions-github-script, probe_action_peter-evans-create-pull-request, probe_action_softprops-action-gh-release, probe_action_stefanzweifel-git-auto-commit-action, probe_action_tj-actions-changed-files, probe_action_dorny-paths-filter, probe_action_docker-build-push-action, probe_action_github-codeql-action-analyze, probe_action_github-codeql-action-upload-sarif, probe_action_actions-deploy-pages, probe_action_actions-attest-build-provenance, probe_platform_actions-uses-local, probe_platform_actions-uses-pin-64, probe_platform_actions-uses-tag, probe_action_pre-commit-action, probe_platform_rest-git-data, probe_platform_graphql-object-oid, probe_platform_raw-codeload-patch, probe_platform_gh-cli, probe_platform_dependabot-version-updates, probe_platform_actions-reusable-workflow-pin-64]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -1802,7 +1921,7 @@ jobs:
       checks: read
       pull-requests: write
     env:
-      EXPECTED: '{"action/actions-checkout": "probe action/actions-checkout", "action/actions-checkout-full-history": "probe action/actions-checkout-full-history", "action/actions-checkout-ref-sha": "probe action/actions-checkout-ref-sha", "action/actions-checkout-push": "probe action/actions-checkout-push", "action/actions-setup-node-npm-cache": "probe action/actions-setup-node-npm-cache", "action/actions-setup-node-npm-cache-restore": "probe action/actions-setup-node-npm-cache-restore", "action/actions-setup-python-pip-cache": "probe action/actions-setup-python-pip-cache", "action/actions-setup-go-vcs-stamp": "probe action/actions-setup-go-vcs-stamp", "action/actions-cache": "probe action/actions-cache", "action/actions-upload-download-artifact": "probe action/actions-upload-download-artifact", "action/actions-github-script": "probe action/actions-github-script", "action/peter-evans-create-pull-request": "probe action/peter-evans-create-pull-request", "action/softprops-action-gh-release": "probe action/softprops-action-gh-release", "action/stefanzweifel-git-auto-commit-action": "probe action/stefanzweifel-git-auto-commit-action", "action/tj-actions-changed-files": "probe action/tj-actions-changed-files", "action/dorny-paths-filter": "probe action/dorny-paths-filter", "action/docker-build-push-action": "probe action/docker-build-push-action", "action/github-codeql-action-analyze": "probe action/github-codeql-action-analyze", "action/github-codeql-action-upload-sarif": "probe action/github-codeql-action-upload-sarif", "action/actions-deploy-pages": "probe action/actions-deploy-pages", "action/actions-attest-build-provenance": "probe action/actions-attest-build-provenance", "platform/actions-uses-local": "probe platform/actions-uses-local", "platform/actions-uses-pin-64": "probe platform/actions-uses-pin-64", "platform/actions-uses-tag": "probe platform/actions-uses-tag", "action/pre-commit-action": "probe action/pre-commit-action", "platform/rest-git-data": "probe platform/rest-git-data", "platform/graphql-object-oid": "probe platform/graphql-object-oid", "platform/raw-codeload-patch": "probe platform/raw-codeload-patch", "platform/gh-cli": "probe platform/gh-cli", "platform/dependabot-version-updates": "probe platform/dependabot-version-updates", "platform/actions-reusable-workflow-pin-64": "probe platform/actions-reusable-workflow-pin-64 / hello"}'
+      EXPECTED: '{"action/actions-checkout": "probe action/actions-checkout", "action/actions-checkout-full-history": "probe action/actions-checkout-full-history", "action/actions-checkout-ref-sha": "probe action/actions-checkout-ref-sha", "action/actions-checkout-submodules": "probe action/actions-checkout-submodules", "action/actions-checkout-sparse-partial": "probe action/actions-checkout-sparse-partial", "action/actions-checkout-push": "probe action/actions-checkout-push", "action/actions-setup-node-npm-cache": "probe action/actions-setup-node-npm-cache", "action/actions-setup-node-npm-cache-restore": "probe action/actions-setup-node-npm-cache-restore", "action/actions-setup-python-pip-cache": "probe action/actions-setup-python-pip-cache", "action/actions-setup-go-vcs-stamp": "probe action/actions-setup-go-vcs-stamp", "action/actions-cache": "probe action/actions-cache", "action/actions-upload-download-artifact": "probe action/actions-upload-download-artifact", "action/actions-github-script": "probe action/actions-github-script", "action/peter-evans-create-pull-request": "probe action/peter-evans-create-pull-request", "action/softprops-action-gh-release": "probe action/softprops-action-gh-release", "action/stefanzweifel-git-auto-commit-action": "probe action/stefanzweifel-git-auto-commit-action", "action/tj-actions-changed-files": "probe action/tj-actions-changed-files", "action/dorny-paths-filter": "probe action/dorny-paths-filter", "action/docker-build-push-action": "probe action/docker-build-push-action", "action/github-codeql-action-analyze": "probe action/github-codeql-action-analyze", "action/github-codeql-action-upload-sarif": "probe action/github-codeql-action-upload-sarif", "action/actions-deploy-pages": "probe action/actions-deploy-pages", "action/actions-attest-build-provenance": "probe action/actions-attest-build-provenance", "platform/actions-uses-local": "probe platform/actions-uses-local", "platform/actions-uses-pin-64": "probe platform/actions-uses-pin-64", "platform/actions-uses-tag": "probe platform/actions-uses-tag", "action/pre-commit-action": "probe action/pre-commit-action", "platform/rest-git-data": "probe platform/rest-git-data", "platform/graphql-object-oid": "probe platform/graphql-object-oid", "platform/raw-codeload-patch": "probe platform/raw-codeload-patch", "platform/gh-cli": "probe platform/gh-cli", "platform/dependabot-version-updates": "probe platform/dependabot-version-updates", "platform/actions-reusable-workflow-pin-64": "probe platform/actions-reusable-workflow-pin-64 / hello"}'
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
