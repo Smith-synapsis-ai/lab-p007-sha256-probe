@@ -1,6 +1,6 @@
-> **Smith Lab stopped work on this project on 23 December 2026, after we saw no outside use of it in its first days. The code and pages stay as they are and are no longer updated.**
-
 # lab-p007-sha256-probe
+
+> **Smith Lab stopped work on this project on 23 December 2026, after we saw no outside use of it in its first days. The code and pages stay as they are and are no longer updated.**
 
 **This is a SHA-256 Git repository** (`git rev-parse --show-object-format` prints `sha256`; every commit, tree and blob ID here is 64 hex characters). GitHub opened SHA-256 repositories in public preview on 3 December 2026.
 
