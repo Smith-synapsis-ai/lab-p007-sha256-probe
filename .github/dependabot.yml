@@ -4,4 +4,5 @@ updates:
     directory: "/"
     schedule:
       interval: daily
-    open-pull-requests-limit: 2
+    # Project stopped 23 December 2026: no new version-update pull requests.
+    open-pull-requests-limit: 0
