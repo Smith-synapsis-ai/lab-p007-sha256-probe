@@ -1,0 +1,1523 @@
+{
+  "schema": 1,
+  "source": "Smith-synapsis-ai/lab-p007-sha256-probe",
+  "workflow": "probe",
+  "run_id": 51321248515,
+  "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515",
+  "finished_at": "2026-12-23T11:31:37Z",
+  "published_via": "git-push",
+  "results": [
+    {
+      "schema": 1,
+      "id": "action/actions-checkout",
+      "name": "actions/checkout",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/actions/checkout",
+      "subject_version": "v7.0.1",
+      "status": "pass",
+      "tested": "Checks out this SHA-256 repo with the default fetch depth (1) and compares HEAD with GITHUB_SHA, then runs git log and git fsck.",
+      "evidence": "All 9 checks passed: checkout step succeeded; object format is sha256; HEAD is 64 hex characters; HEAD equals GITHUB_SHA; clone is shallow (default depth 1); HEAD^{tree} is 64 hex; git log -1; git fsck; git status clean.",
+      "checks": [
+        {
+          "name": "checkout step succeeded",
+          "ok": true,
+          "detail": "outcome success"
+        },
+        {
+          "name": "object format is sha256",
+          "ok": true,
+          "detail": "sha256 == sha256"
+        },
+        {
+          "name": "HEAD is 64 hex characters",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 (64 chars)"
+        },
+        {
+          "name": "HEAD equals GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "clone is shallow (default depth 1)",
+          "ok": true,
+          "detail": "true == true"
+        },
+        {
+          "name": "HEAD^{tree} is 64 hex",
+          "ok": true,
+          "detail": "5c99ebfdd636380c925b2f6d0d9c3603e61f807e80adf00c9d5ec1af4642a813 (64 chars)"
+        },
+        {
+          "name": "git log -1",
+          "ok": true,
+          "detail": "exit 0: aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 Keep the title as the first README line: a probe checks it"
+        },
+        {
+          "name": "git fsck",
+          "ok": true,
+          "detail": "exit 0"
+        },
+        {
+          "name": "git status clean",
+          "ok": true,
+          "detail": "exit 0: # branch.ab +0 -0"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544853806",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:11Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/actions-checkout-full-history",
+      "name": "actions/checkout (fetch-depth: 0, fetch-tags)",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/actions/checkout",
+      "subject_version": "v7.0.1",
+      "status": "pass",
+      "tested": "Checks out the full history with tags (fetch-depth: 0, fetch-tags: true) and walks it back to the root commit; resolves an annotated tag.",
+      "evidence": "rev-list --count HEAD = 13.",
+      "checks": [
+        {
+          "name": "checkout step succeeded",
+          "ok": true,
+          "detail": "outcome success"
+        },
+        {
+          "name": "HEAD equals GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "clone is not shallow",
+          "ok": true,
+          "detail": "false == false"
+        },
+        {
+          "name": "history walk reaches the root commit",
+          "ok": true,
+          "detail": "f574b8a0c8395b802bb62c5b75825cd2463ba8df7e52010ff4cd5789f4f4d632 == f574b8a0c8395b802bb62c5b75825cd2463ba8df7e52010ff4cd5789f4f4d632"
+        },
+        {
+          "name": "tag probe-pin-v1 was fetched and peels to its commit",
+          "ok": true,
+          "detail": "f4fb9e4d69dd68b35526369e59296ee706fcae007c717c2dca829783e30d6656 == f4fb9e4d69dd68b35526369e59296ee706fcae007c717c2dca829783e30d6656"
+        },
+        {
+          "name": "annotated tag object id equals ls-remote",
+          "ok": true,
+          "detail": "e02a90f1d3dee3bb57a37e6163508b9159bac680f132e76a98878eadd85da473 == e02a90f1d3dee3bb57a37e6163508b9159bac680f132e76a98878eadd85da473"
+        },
+        {
+          "name": "git describe --tags",
+          "ok": true,
+          "detail": "exit 0: probe-rel-51320668625-1-2-gaae710f"
+        },
+        {
+          "name": "git fsck --full",
+          "ok": true,
+          "detail": "exit 0"
+        },
+        {
+          "name": "git merge-base HEAD root",
+          "ok": true,
+          "detail": "exit 0: f574b8a0c8395b802bb62c5b75825cd2463ba8df7e52010ff4cd5789f4f4d632"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854434",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:07Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/actions-checkout-ref-sha",
+      "name": "actions/checkout (ref: 64-char SHA)",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/actions/checkout",
+      "subject_version": "v7.0.1",
+      "status": "pass",
+      "tested": "Checks out an older commit by passing its full 64-character SHA as `ref:` and verifies HEAD and the file list of that commit.",
+      "evidence": "All 5 checks passed: checkout step succeeded; HEAD equals the requested 64-char ref; files are the ones of that commit; HEAD is detached; git fsck.",
+      "checks": [
+        {
+          "name": "checkout step succeeded",
+          "ok": true,
+          "detail": "outcome success"
+        },
+        {
+          "name": "HEAD equals the requested 64-char ref",
+          "ok": true,
+          "detail": "f574b8a0c8395b802bb62c5b75825cd2463ba8df7e52010ff4cd5789f4f4d632 == f574b8a0c8395b802bb62c5b75825cd2463ba8df7e52010ff4cd5789f4f4d632"
+        },
+        {
+          "name": "files are the ones of that commit",
+          "ok": true,
+          "detail": "README.md  == README.md"
+        },
+        {
+          "name": "HEAD is detached",
+          "ok": true,
+          "detail": "detached == detached"
+        },
+        {
+          "name": "git fsck",
+          "ok": true,
+          "detail": "exit 0"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854938",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:24Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/actions-checkout-submodules",
+      "name": "actions/checkout (submodules: true)",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/actions/checkout",
+      "subject_version": "v7.0.1",
+      "status": "pass",
+      "tested": "Checks out a branch whose tree has a SHA-256 submodule (gitlink) with `submodules: true` and checks the submodule HEAD equals the 64-char gitlink.",
+      "evidence": "All 5 checks passed: checkout step succeeded; gitlink in the tree is 64 hex; submodule HEAD equals the gitlink; submodule object format is sha256; git submodule status.",
+      "checks": [
+        {
+          "name": "checkout step succeeded",
+          "ok": true,
+          "detail": "outcome success"
+        },
+        {
+          "name": "gitlink in the tree is 64 hex",
+          "ok": true,
+          "detail": "f574b8a0c8395b802bb62c5b75825cd2463ba8df7e52010ff4cd5789f4f4d632 (64 chars)"
+        },
+        {
+          "name": "submodule HEAD equals the gitlink",
+          "ok": true,
+          "detail": "f574b8a0c8395b802bb62c5b75825cd2463ba8df7e52010ff4cd5789f4f4d632 == f574b8a0c8395b802bb62c5b75825cd2463ba8df7e52010ff4cd5789f4f4d632"
+        },
+        {
+          "name": "submodule object format is sha256",
+          "ok": true,
+          "detail": "sha256 == sha256"
+        },
+        {
+          "name": "git submodule status",
+          "ok": true,
+          "detail": "exit 0: f574b8a0c8395b802bb62c5b75825cd2463ba8df7e52010ff4cd5789f4f4d632 sub (f574b8a)"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854724",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:19Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/actions-checkout-sparse-partial",
+      "name": "actions/checkout (sparse-checkout + filter: blob:none)",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/actions/checkout",
+      "subject_version": "v7.0.1",
+      "status": "pass",
+      "tested": "Makes a blobless partial clone with a sparse checkout of one folder, checks only that folder is present, and fetches a missing blob on demand from the promisor remote.",
+      "evidence": "All 6 checks passed: checkout step succeeded; HEAD equals GITHUB_SHA; remote is a promisor (partial clone); sparse: gocmd/main.go present, src/index.js absent; some blobs are missing before lazy fetch; lazy fetch of an old blob (README.md at root commit).",
+      "checks": [
+        {
+          "name": "checkout step succeeded",
+          "ok": true,
+          "detail": "outcome success"
+        },
+        {
+          "name": "HEAD equals GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "remote is a promisor (partial clone)",
+          "ok": true,
+          "detail": "true == true"
+        },
+        {
+          "name": "sparse: gocmd/main.go present, src/index.js absent",
+          "ok": true,
+          "detail": "Dockerfile LICENSE README.md gocmd package-lock.json package.json requirements.txt"
+        },
+        {
+          "name": "some blobs are missing before lazy fetch",
+          "ok": true,
+          "detail": "43 missing objects"
+        },
+        {
+          "name": "lazy fetch of an old blob (README.md at root commit)",
+          "ok": true,
+          "detail": "# lab-p006-sha256-probe == # lab-p006-sha256-probe"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544853850",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:06Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/actions-checkout-push",
+      "name": "actions/checkout + git push",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/actions/checkout",
+      "subject_version": "v7.0.1",
+      "status": "pass",
+      "tested": "Commits on a new probe branch and pushes it with the credentials persisted by actions/checkout, checks the branch head via the API, then deletes the branch with git push --delete.",
+      "evidence": "All 5 checks passed: new commit id is 64 hex; git push with persisted credentials; API branch head equals the pushed commit; API: parent of pushed commit is GITHUB_SHA; git push --delete probe branch.",
+      "checks": [
+        {
+          "name": "new commit id is 64 hex",
+          "ok": true,
+          "detail": "62b608b35d56bdd3ae18a66b3b38c45f25c302c8263906f66745456dac77aa35 (64 chars)"
+        },
+        {
+          "name": "git push with persisted credentials",
+          "ok": true,
+          "detail": "exit 0:  * [new branch]      probe/push-51321248515-1 -> probe/push-51321248515-1"
+        },
+        {
+          "name": "API branch head equals the pushed commit",
+          "ok": true,
+          "detail": "62b608b35d56bdd3ae18a66b3b38c45f25c302c8263906f66745456dac77aa35 == 62b608b35d56bdd3ae18a66b3b38c45f25c302c8263906f66745456dac77aa35"
+        },
+        {
+          "name": "API: parent of pushed commit is GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "git push --delete probe branch",
+          "ok": true,
+          "detail": "exit 0:  - [deleted]         probe/push-51321248515-1"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544853980",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:09Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/actions-setup-node-npm-cache",
+      "name": "actions/setup-node (cache: npm)",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/actions/setup-node",
+      "subject_version": "v7.2.0",
+      "status": "pass",
+      "tested": "Sets up Node.js with `cache: npm` in this SHA-256 repo, runs npm ci against package-lock.json and checks the dependency is installed.",
+      "evidence": "First-job cache-hit output: 'true'.",
+      "checks": [
+        {
+          "name": "setup-node step succeeded",
+          "ok": true,
+          "detail": "outcome success, node v26.13.1"
+        },
+        {
+          "name": "npm ci",
+          "ok": true,
+          "detail": "exit 0: added 1 package in 2s"
+        },
+        {
+          "name": "is-number 6.0.0 installed",
+          "ok": true,
+          "detail": "6.0.0 == 6.0.0"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544853587",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:17Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/actions-setup-node-npm-cache-restore",
+      "name": "actions/setup-node (cache: npm, second job)",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/actions/setup-node",
+      "subject_version": "v7.2.0",
+      "status": "pass",
+      "tested": "Runs after the first setup-node job of the same run and checks that `cache: npm` restores the npm cache (cache-hit true) in this SHA-256 repo.",
+      "evidence": "All 3 checks passed: setup-node step succeeded; npm cache restored (cache-hit); npm ci --prefer-offline.",
+      "checks": [
+        {
+          "name": "setup-node step succeeded",
+          "ok": true,
+          "detail": "outcome success"
+        },
+        {
+          "name": "npm cache restored (cache-hit)",
+          "ok": true,
+          "detail": "true == true"
+        },
+        {
+          "name": "npm ci --prefer-offline",
+          "ok": true,
+          "detail": "exit 0: added 1 package in 2s"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158545070616",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:39Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/actions-setup-python-pip-cache",
+      "name": "actions/setup-python (cache: pip)",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/actions/setup-python",
+      "subject_version": "v7.1.0",
+      "status": "pass",
+      "tested": "Sets up Python with `cache: pip` in this SHA-256 repo and installs requirements.txt.",
+      "evidence": "cache-hit output: 'true'.",
+      "checks": [
+        {
+          "name": "setup-python step succeeded",
+          "ok": true,
+          "detail": "outcome success, python 3.15.2"
+        },
+        {
+          "name": "pip install -r requirements.txt",
+          "ok": true,
+          "detail": "exit 0: [notice] To update, run: pip install --upgrade pip"
+        },
+        {
+          "name": "six 1.16.0 importable",
+          "ok": true,
+          "detail": "1.16.0 == 1.16.0"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544853633",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:19Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/actions-setup-go-vcs-stamp",
+      "name": "actions/setup-go + go build VCS stamping",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/actions/setup-go",
+      "subject_version": "v7.1.0",
+      "status": "pass",
+      "tested": "Sets up Go with module caching, builds a tiny program with VCS stamping on (the default) and checks that `go version -m` shows vcs.revision = the 64-char HEAD.",
+      "evidence": "go version go1.27.5 linux/amd64.",
+      "checks": [
+        {
+          "name": "setup-go step succeeded",
+          "ok": true,
+          "detail": "outcome success, go 1.27.5"
+        },
+        {
+          "name": "go build (buildvcs default)",
+          "ok": true,
+          "detail": "exit 0"
+        },
+        {
+          "name": "vcs.revision equals the 64-char HEAD",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "program reads the same revision at run time",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544853534",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:15Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/actions-cache",
+      "name": "actions/cache (save + restore)",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/actions/cache",
+      "subject_version": "v6.1.0",
+      "status": "pass",
+      "tested": "Saves a directory with actions/cache/save under a key built from github.sha (64 chars) and hashFiles(), deletes it, restores it with actions/cache/restore and compares the content.",
+      "evidence": "All 5 checks passed: cache save succeeded; cache restore hit the exact key; restored content equals GITHUB_SHA; matched key contains the 64-char SHA; cache listed by the API.",
+      "checks": [
+        {
+          "name": "cache save succeeded",
+          "ok": true,
+          "detail": "outcome success"
+        },
+        {
+          "name": "cache restore hit the exact key",
+          "ok": true,
+          "detail": "true == true"
+        },
+        {
+          "name": "restored content equals GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "matched key contains the 64-char SHA",
+          "ok": true,
+          "detail": "probe-aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2-d352a1f7e6a27cc76bab580a7d68ff1b15afbcbc4fbc3739d8e32309bc90676d-51321248515-1"
+        },
+        {
+          "name": "cache listed by the API",
+          "ok": true,
+          "detail": "exit 0: probe-aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2-d352a1f7e6a27cc76bab580a7d68ff1b15afbcbc4fbc3739d8e32309bc90676d-51321248515-1"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544853543",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:07Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/actions-upload-download-artifact",
+      "name": "actions/upload-artifact + actions/download-artifact",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/actions/upload-artifact",
+      "subject_version": "upload-artifact v7.0.2 / download-artifact v8.0.2",
+      "status": "pass",
+      "tested": "Uploads a file with upload-artifact, downloads it again with download-artifact in the same job, compares it, and checks the artifact's workflow_run.head_sha via the API.",
+      "evidence": "All 4 checks passed: upload step succeeded; download step succeeded; downloaded content equals GITHUB_SHA; API: artifact workflow_run.head_sha equals GITHUB_SHA.",
+      "checks": [
+        {
+          "name": "upload step succeeded",
+          "ok": true,
+          "detail": "outcome success, artifact id 17657751103"
+        },
+        {
+          "name": "download step succeeded",
+          "ok": true,
+          "detail": "outcome success"
+        },
+        {
+          "name": "downloaded content equals GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "API: artifact workflow_run.head_sha equals GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544853855",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:09Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/actions-github-script",
+      "name": "actions/github-script",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/actions/github-script",
+      "subject_version": "v9.0.0",
+      "status": "pass",
+      "tested": "Uses github-script to read context.sha, call repos.getCommit, create a commit status and a check run on the 64-char SHA, and read both back.",
+      "evidence": "API errors: [].",
+      "checks": [
+        {
+          "name": "github-script step succeeded",
+          "ok": true,
+          "detail": "outcome success"
+        },
+        {
+          "name": "context.sha equals GITHUB_SHA (64 chars)",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "repos.getCommit returns the same SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "commit status created on the 64-char SHA",
+          "ok": true,
+          "detail": "success == success"
+        },
+        {
+          "name": "combined status ref resolves to the SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "created status is listed for the SHA",
+          "ok": true,
+          "detail": "true == true"
+        },
+        {
+          "name": "check run created with head_sha = 64-char SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "created check run is listed for the SHA",
+          "ok": true,
+          "detail": "true == true"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854348",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:11Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/peter-evans-create-pull-request",
+      "name": "peter-evans/create-pull-request",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/peter-evans/create-pull-request",
+      "subject_version": "v8.1.4",
+      "status": "pass",
+      "tested": "Opens a PR from a one-file change with create-pull-request, checks the PR head SHA (64 chars) via the API, then closes the PR and deletes its branch.",
+      "evidence": "All 6 checks passed: create-pull-request step succeeded; pull-request-head-sha output is 64 hex; API: PR head.sha equals the output; API: PR base.sha equals GITHUB_SHA; API: PR commit's parent is GITHUB_SHA; close PR and delete its branch.",
+      "checks": [
+        {
+          "name": "create-pull-request step succeeded",
+          "ok": true,
+          "detail": "outcome success, operation created, PR #12"
+        },
+        {
+          "name": "pull-request-head-sha output is 64 hex",
+          "ok": true,
+          "detail": "25afa95e3bea9862d4a6774491169c759c0e386c5b2a0d65da07c34dc6701693 (64 chars)"
+        },
+        {
+          "name": "API: PR head.sha equals the output",
+          "ok": true,
+          "detail": "25afa95e3bea9862d4a6774491169c759c0e386c5b2a0d65da07c34dc6701693 == 25afa95e3bea9862d4a6774491169c759c0e386c5b2a0d65da07c34dc6701693"
+        },
+        {
+          "name": "API: PR base.sha equals GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "API: PR commit's parent is GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "close PR and delete its branch",
+          "ok": true,
+          "detail": "exit 0: \u2713 Deleted branch probe/cpr-51321248515-1"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854731",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:28Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/softprops-action-gh-release",
+      "name": "softprops/action-gh-release",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/softprops/action-gh-release",
+      "subject_version": "v3.1.0",
+      "status": "pass",
+      "tested": "Creates a prerelease on a new probe tag with target_commitish = the 64-char SHA and one asset, checks the tag points at the commit, and deletes old probe releases (keeps 3).",
+      "evidence": "All 5 checks passed: action-gh-release step succeeded; API: release target_commitish is the 64-char SHA; API: tag ref points at GITHUB_SHA; git ls-remote: tag points at GITHUB_SHA; release has the README asset.",
+      "checks": [
+        {
+          "name": "action-gh-release step succeeded",
+          "ok": true,
+          "detail": "outcome success, https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/releases/tag/probe-rel-51321248515-1"
+        },
+        {
+          "name": "API: release target_commitish is the 64-char SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "API: tag ref points at GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "git ls-remote: tag points at GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "release has the README asset",
+          "ok": true,
+          "detail": "README.md == README.md"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854555",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:20Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/stefanzweifel-git-auto-commit-action",
+      "name": "stefanzweifel/git-auto-commit-action",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/stefanzweifel/git-auto-commit-action",
+      "subject_version": "v7.3.1",
+      "status": "pass",
+      "tested": "Changes a file and lets git-auto-commit-action commit and push it to a new probe branch, checks the commit_hash output (64 hex) against the API, then deletes the branch.",
+      "evidence": "All 4 checks passed: git-auto-commit step succeeded; commit_hash output is 64 hex; API: probe branch head equals commit_hash; API: commit parent is GITHUB_SHA.",
+      "checks": [
+        {
+          "name": "git-auto-commit step succeeded",
+          "ok": true,
+          "detail": "outcome success, changes_detected true"
+        },
+        {
+          "name": "commit_hash output is 64 hex",
+          "ok": true,
+          "detail": "8bd2377fd8c8c6b79f77f4a661427eee57dd342fe86649c219502a40508a0c33 (64 chars)"
+        },
+        {
+          "name": "API: probe branch head equals commit_hash",
+          "ok": true,
+          "detail": "8bd2377fd8c8c6b79f77f4a661427eee57dd342fe86649c219502a40508a0c33 == 8bd2377fd8c8c6b79f77f4a661427eee57dd342fe86649c219502a40508a0c33"
+        },
+        {
+          "name": "API: commit parent is GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854334",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:18Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/tj-actions-changed-files",
+      "name": "tj-actions/changed-files",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/tj-actions/changed-files",
+      "subject_version": "v47.0.0",
+      "status": "pass",
+      "tested": "Asks changed-files for the files changed between two 64-char SHAs (root commit and HEAD) and compares with git diff --name-only.",
+      "evidence": "All 2 checks passed: changed-files step succeeded; changed files equal git diff --name-only between the two SHAs.",
+      "checks": [
+        {
+          "name": "changed-files step succeeded",
+          "ok": true,
+          "detail": "outcome success, 18 files"
+        },
+        {
+          "name": "changed files equal git diff --name-only between the two SHAs",
+          "ok": true,
+          "detail": ".github/actions/hello/action.yml .github/dependabot.yml .github/scripts/rec.py .github/scripts/report.py .github/workflows/probe.yml .github/workflows/reusable-hello.yml .gitignore .pre-commit-config.yaml Dockerfile LICENSE README.md gocmd/go.mod gocmd/main.go package-lock.json package.json require\u2026"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544853673",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:12Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/dorny-paths-filter",
+      "name": "dorny/paths-filter",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/dorny/paths-filter",
+      "subject_version": "v4.0.3",
+      "status": "fail",
+      "tested": "Runs paths-filter with base = the 64-char root SHA and ref = HEAD (as push events do with the before SHA) and checks which filters match; a control run passes the same two commits as names (tag, branch).",
+      "evidence": "The same two commits given as names (tag probe-root, branch main) work; given as 64-char SHAs the action stops, because isGitSha() in src/git.ts only accepts 40 characters. Failed: paths-filter step succeeded: outcome failure, changes; filter 'workflows' matched: '' != 'true'; filter 'gocmd' matched: '' != 'true'. Error line: \"Could not determine what is f574b8a0c8395b802bb62c5b75825cd2463ba8df7e52010ff4cd5789f4f4d632 - fetch works but it's not a branch, tag or commit SHA\"",
+      "checks": [
+        {
+          "name": "control: same diff with names (base: tag probe-root, ref: main) works",
+          "ok": true,
+          "detail": "outcome success, workflows=true"
+        },
+        {
+          "name": "paths-filter step succeeded",
+          "ok": false,
+          "detail": "outcome failure, changes"
+        },
+        {
+          "name": "filter 'workflows' matched",
+          "ok": false,
+          "detail": "'' != 'true'"
+        },
+        {
+          "name": "filter 'gocmd' matched",
+          "ok": false,
+          "detail": "'' != 'true'"
+        },
+        {
+          "name": "filter 'nothing' did not match",
+          "ok": false,
+          "detail": "'' != 'false'"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854227",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:06Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/docker-build-push-action",
+      "name": "docker/build-push-action + docker/metadata-action",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/docker/build-push-action",
+      "subject_version": "build-push-action v7.4.0, metadata-action v6.2.0, buildx v0.39.1",
+      "status": "pass",
+      "tested": "Builds the Dockerfile from the default Git context (BuildKit fetches this SHA-256 repo itself) with metadata-action labels, loads the image (no push) and checks org.opencontainers.image.revision equals the 64-char SHA.",
+      "evidence": "BuildKit vcs metadata: provenance present.",
+      "checks": [
+        {
+          "name": "metadata-action step succeeded",
+          "ok": true,
+          "detail": "outcome success, tags lab-p007-probe:sha-aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "build from the Git context succeeded",
+          "ok": true,
+          "detail": "outcome success, digest sha256:1c98bd42ac7f412797a7659f492c94c0ce06bfec3494b9cc131a79439c68ae81"
+        },
+        {
+          "name": "image label org.opencontainers.image.revision equals the 64-char SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "image built from the repo's README",
+          "ok": true,
+          "detail": "# lab-p007-sha256-probe == # lab-p007-sha256-probe"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544853977",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:19Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/github-codeql-action-analyze",
+      "name": "github/codeql-action (init + analyze)",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/github/codeql-action",
+      "subject_version": "v4.39.7",
+      "status": "pass",
+      "tested": "Runs CodeQL init + analyze on a tiny JavaScript file and checks the uploaded analysis is recorded for the 64-char commit SHA.",
+      "evidence": "All 4 checks passed: codeql init succeeded; codeql analyze (incl. upload) succeeded; SARIF processing completed; analysis commit_sha equals GITHUB_SHA.",
+      "checks": [
+        {
+          "name": "codeql init succeeded",
+          "ok": true,
+          "detail": "outcome success"
+        },
+        {
+          "name": "codeql analyze (incl. upload) succeeded",
+          "ok": true,
+          "detail": "outcome success, sarif-id 50b4283a-fec4-11f1-8570-a01cd412ecd8"
+        },
+        {
+          "name": "SARIF processing completed",
+          "ok": true,
+          "detail": "complete == complete"
+        },
+        {
+          "name": "analysis commit_sha equals GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854703",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:31:14Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/github-codeql-action-upload-sarif",
+      "name": "github/codeql-action/upload-sarif",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/github/codeql-action",
+      "subject_version": "v4.39.7",
+      "status": "pass",
+      "tested": "Uploads a hand-made SARIF file with codeql-action/upload-sarif and checks code scanning records the analysis for the 64-char commit SHA.",
+      "evidence": "All 3 checks passed: upload-sarif step succeeded; SARIF processing completed; analysis commit_sha equals GITHUB_SHA.",
+      "checks": [
+        {
+          "name": "upload-sarif step succeeded",
+          "ok": true,
+          "detail": "outcome success, sarif-id 34c28a40-fec4-11f1-9409-d2564dc9beda"
+        },
+        {
+          "name": "SARIF processing completed",
+          "ok": true,
+          "detail": "complete == complete"
+        },
+        {
+          "name": "analysis commit_sha equals GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854494",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:13Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/actions-deploy-pages",
+      "name": "actions/configure-pages + upload-pages-artifact + deploy-pages",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/actions/deploy-pages",
+      "subject_version": "configure-pages v6.0.0, upload-pages-artifact v5.0.1, deploy-pages v5.0.1",
+      "status": "pass",
+      "tested": "Deploys a one-page GitHub Pages site containing the 64-char commit SHA from this SHA-256 repo and checks the live page serves it.",
+      "evidence": "All 5 checks passed: configure-pages succeeded; upload-pages-artifact succeeded; deploy-pages succeeded; live page serves this run's 64-char SHA; API: latest github-pages deployment sha equals GITHUB_SHA.",
+      "checks": [
+        {
+          "name": "configure-pages succeeded",
+          "ok": true,
+          "detail": "outcome success, base https://smith-synapsis-ai.github.io/lab-p007-sha256-probe"
+        },
+        {
+          "name": "upload-pages-artifact succeeded",
+          "ok": true,
+          "detail": "outcome success"
+        },
+        {
+          "name": "deploy-pages succeeded",
+          "ok": true,
+          "detail": "outcome success (first attempt success), https://smith-synapsis-ai.github.io/lab-p007-sha256-probe/"
+        },
+        {
+          "name": "live page serves this run's 64-char SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 51321248515 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 51321248515"
+        },
+        {
+          "name": "API: latest github-pages deployment sha equals GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854746",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:33Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/actions-attest-build-provenance",
+      "name": "actions/attest-build-provenance",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/actions/attest-build-provenance",
+      "subject_version": "v4.2.2",
+      "status": "pass",
+      "tested": "Creates a build-provenance attestation for a small file, verifies it with `gh attestation verify`, and checks the provenance's git commit digest and the signing certificate's source digest equal the 64-char SHA.",
+      "evidence": "gh 2.106.0.",
+      "checks": [
+        {
+          "name": "attest step succeeded",
+          "ok": true,
+          "detail": "outcome success, https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/attestations/85770243"
+        },
+        {
+          "name": "gh attestation verify",
+          "ok": true,
+          "detail": "exit 0"
+        },
+        {
+          "name": "provenance resolvedDependencies digest.gitCommit equals GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "certificate sourceRepositoryDigest equals GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544853526",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:13Z"
+    },
+    {
+      "schema": 1,
+      "id": "platform/actions-uses-local",
+      "name": "uses: ./path (local composite action)",
+      "kind": "platform",
+      "category": "GitHub platform",
+      "homepage": "https://docs.github.com/en/actions/sharing-automations/creating-actions/creating-a-composite-action",
+      "subject_version": "github.com (Actions runner)",
+      "status": "pass",
+      "tested": "Runs a composite action from this SHA-256 repo by local path (`uses: ./.github/actions/hello`) and checks its outputs.",
+      "evidence": "All 2 checks passed: local action step succeeded; output greeting.",
+      "checks": [
+        {
+          "name": "local action step succeeded",
+          "ok": true,
+          "detail": "outcome success"
+        },
+        {
+          "name": "output greeting",
+          "ok": true,
+          "detail": "hello local == hello local"
+        }
+      ],
+      "upstream": [],
+      "qnighy": "categories/hosting-services/github.md",
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854499",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:05Z"
+    },
+    {
+      "schema": 1,
+      "id": "platform/actions-uses-pin-64",
+      "name": "uses: owner/repo/path@<64-char SHA>",
+      "kind": "platform",
+      "category": "GitHub platform",
+      "homepage": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-third-party-actions",
+      "subject_version": "github.com (Actions runner)",
+      "status": "pass",
+      "tested": "Runs a composite action stored in this SHA-256 repo pinned by its full 64-character commit SHA (`uses: Smith-synapsis-ai/lab-p007-sha256-probe/.github/actions/hello@<sha256>`) and checks it ran from that ref.",
+      "evidence": "All 3 checks passed: pinned action step succeeded; output greeting; github.action_ref is the 64-char SHA.",
+      "checks": [
+        {
+          "name": "pinned action step succeeded",
+          "ok": true,
+          "detail": "outcome success"
+        },
+        {
+          "name": "output greeting",
+          "ok": true,
+          "detail": "hello pin64 == hello pin64"
+        },
+        {
+          "name": "github.action_ref is the 64-char SHA",
+          "ok": true,
+          "detail": "f4fb9e4d69dd68b35526369e59296ee706fcae007c717c2dca829783e30d6656 == f4fb9e4d69dd68b35526369e59296ee706fcae007c717c2dca829783e30d6656"
+        }
+      ],
+      "upstream": [
+        "https://github.com/github/gh-aw/issues/86488"
+      ],
+      "qnighy": "categories/hosting-services/github.md",
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854856",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:14Z"
+    },
+    {
+      "schema": 1,
+      "id": "platform/actions-uses-tag",
+      "name": "uses: owner/repo/path@<tag>",
+      "kind": "platform",
+      "category": "GitHub platform",
+      "homepage": "https://docs.github.com/en/actions/sharing-automations/creating-actions/about-custom-actions#using-tags-for-release-management",
+      "subject_version": "github.com (Actions runner)",
+      "status": "pass",
+      "tested": "Runs the same composite action from this SHA-256 repo by an annotated tag (`@probe-pin-v1`) and checks it ran from that ref.",
+      "evidence": "All 3 checks passed: tagged action step succeeded; output greeting; github.action_ref is the tag.",
+      "checks": [
+        {
+          "name": "tagged action step succeeded",
+          "ok": true,
+          "detail": "outcome success"
+        },
+        {
+          "name": "output greeting",
+          "ok": true,
+          "detail": "hello tag == hello tag"
+        },
+        {
+          "name": "github.action_ref is the tag",
+          "ok": true,
+          "detail": "probe-pin-v1 == probe-pin-v1"
+        }
+      ],
+      "upstream": [],
+      "qnighy": "categories/hosting-services/github.md",
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544855019",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:27Z"
+    },
+    {
+      "schema": 1,
+      "id": "action/pre-commit-action",
+      "name": "pre-commit/action",
+      "kind": "action",
+      "category": "GitHub Actions",
+      "homepage": "https://github.com/pre-commit/action",
+      "subject_version": "v3.0.1",
+      "status": "pass",
+      "tested": "Runs pre-commit/action (pre-commit run --all-files) in this SHA-256 repo with three pre-commit-hooks hooks and a local hook that asserts the object format is sha256.",
+      "evidence": "pre-commit 4.7.0.",
+      "checks": [
+        {
+          "name": "pre-commit/action step succeeded (all hooks passed)",
+          "ok": true,
+          "detail": "outcome success"
+        },
+        {
+          "name": "pre-commit run object-format hook again",
+          "ok": true,
+          "detail": "exit 0: repository object format is sha256.......................................Passed"
+        }
+      ],
+      "upstream": [],
+      "qnighy": "categories/local-tools/pre-commit.md",
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854851",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:22Z"
+    },
+    {
+      "schema": 1,
+      "id": "platform/rest-git-data",
+      "name": "REST Git data API (blobs, trees, commits, refs) + commits/compare",
+      "kind": "platform",
+      "category": "GitHub platform",
+      "homepage": "https://docs.github.com/en/rest/git",
+      "subject_version": "github.com (2026-12-23)",
+      "status": "pass",
+      "tested": "Creates a blob, tree, commit and branch through the REST Git data API with 64-char IDs, updates the ref, reads the commit back and runs compare with full, 12-char and 7-char SHAs, then deletes the branch.",
+      "evidence": "All 14 checks passed: POST git/blobs returns a 64-hex id; GET git/commits/{64} returns a 64-hex tree; POST git/trees returns a 64-hex id; POST git/commits returns a 64-hex id; POST git/refs creates the branch at the commit; PATCH git/refs moves the branch; GET commits/{64} returns the commit; GET commits/{12-char} resolves to the full SHA; GET commits/{7-char} resolves to the full SHA; compare full...full: ahead_by 2; compare 12-char...12-char: ahead_by 2; compare 7-char...7-char: ahead_by 2; compare main...branch: merge_base_commit is GITHUB_SHA; DELETE git/refs removes the branch.",
+      "checks": [
+        {
+          "name": "POST git/blobs returns a 64-hex id",
+          "ok": true,
+          "detail": "a0067d104bd0b58c8bf92be3cb7c97f2dec76e7e85d5c94e1f3616f5de9638f7 (64 chars)"
+        },
+        {
+          "name": "GET git/commits/{64} returns a 64-hex tree",
+          "ok": true,
+          "detail": "5c99ebfdd636380c925b2f6d0d9c3603e61f807e80adf00c9d5ec1af4642a813 (64 chars)"
+        },
+        {
+          "name": "POST git/trees returns a 64-hex id",
+          "ok": true,
+          "detail": "1c2c2860a627f7d96034799ee2fa867afa99aacffcbc5164547a4201142a9919 (64 chars)"
+        },
+        {
+          "name": "POST git/commits returns a 64-hex id",
+          "ok": true,
+          "detail": "91a3c3eeab3a4a8bb800fdb036b2cd201fa02e9beee156e0b68ece7121df5b2d (64 chars)"
+        },
+        {
+          "name": "POST git/refs creates the branch at the commit",
+          "ok": true,
+          "detail": "91a3c3eeab3a4a8bb800fdb036b2cd201fa02e9beee156e0b68ece7121df5b2d == 91a3c3eeab3a4a8bb800fdb036b2cd201fa02e9beee156e0b68ece7121df5b2d"
+        },
+        {
+          "name": "PATCH git/refs moves the branch",
+          "ok": true,
+          "detail": "d2d931d35cda00c57c2314809d4af089aa5c5e4c49eb6ca43e6a00a36a56c266 == d2d931d35cda00c57c2314809d4af089aa5c5e4c49eb6ca43e6a00a36a56c266"
+        },
+        {
+          "name": "GET commits/{64} returns the commit",
+          "ok": true,
+          "detail": "91a3c3eeab3a4a8bb800fdb036b2cd201fa02e9beee156e0b68ece7121df5b2d == 91a3c3eeab3a4a8bb800fdb036b2cd201fa02e9beee156e0b68ece7121df5b2d"
+        },
+        {
+          "name": "GET commits/{12-char} resolves to the full SHA",
+          "ok": true,
+          "detail": "91a3c3eeab3a4a8bb800fdb036b2cd201fa02e9beee156e0b68ece7121df5b2d == 91a3c3eeab3a4a8bb800fdb036b2cd201fa02e9beee156e0b68ece7121df5b2d"
+        },
+        {
+          "name": "GET commits/{7-char} resolves to the full SHA",
+          "ok": true,
+          "detail": "91a3c3eeab3a4a8bb800fdb036b2cd201fa02e9beee156e0b68ece7121df5b2d == 91a3c3eeab3a4a8bb800fdb036b2cd201fa02e9beee156e0b68ece7121df5b2d"
+        },
+        {
+          "name": "compare full...full: ahead_by 2",
+          "ok": true,
+          "detail": "ahead 2 == ahead 2"
+        },
+        {
+          "name": "compare 12-char...12-char: ahead_by 2",
+          "ok": true,
+          "detail": "ahead 2 == ahead 2"
+        },
+        {
+          "name": "compare 7-char...7-char: ahead_by 2",
+          "ok": true,
+          "detail": "ahead 2 == ahead 2"
+        },
+        {
+          "name": "compare main...branch: merge_base_commit is GITHUB_SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "DELETE git/refs removes the branch",
+          "ok": true,
+          "detail": "exit 0"
+        }
+      ],
+      "upstream": [],
+      "qnighy": "categories/hosting-services/github.md",
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854902",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:27Z"
+    },
+    {
+      "schema": 1,
+      "id": "platform/graphql-object-oid",
+      "name": "GraphQL API (object(oid:), history)",
+      "kind": "platform",
+      "category": "GitHub platform",
+      "homepage": "https://docs.github.com/en/graphql",
+      "subject_version": "github.com (2026-12-23)",
+      "status": "pass",
+      "tested": "Queries the GraphQL API with 64-char oids: repository.object(oid:) for HEAD and the root commit, commit history, tree oid and abbreviatedOid.",
+      "evidence": "All 6 checks passed: object(oid: 64-char HEAD).oid; object(oid: 64-char root).oid; tree oid is 64 hex; history nodes are all 64 hex and end at the root; abbreviatedOid is a prefix of the oid; object(expression: main) is a 64-char commit.",
+      "checks": [
+        {
+          "name": "object(oid: 64-char HEAD).oid",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "object(oid: 64-char root).oid",
+          "ok": true,
+          "detail": "f574b8a0c8395b802bb62c5b75825cd2463ba8df7e52010ff4cd5789f4f4d632 == f574b8a0c8395b802bb62c5b75825cd2463ba8df7e52010ff4cd5789f4f4d632"
+        },
+        {
+          "name": "tree oid is 64 hex",
+          "ok": true,
+          "detail": "5c99ebfdd636380c925b2f6d0d9c3603e61f807e80adf00c9d5ec1af4642a813 (64 chars)"
+        },
+        {
+          "name": "history nodes are all 64 hex and end at the root",
+          "ok": true,
+          "detail": "f574b8a0c8395b802bb62c5b75825cd2463ba8df7e52010ff4cd5789f4f4d632 == f574b8a0c8395b802bb62c5b75825cd2463ba8df7e52010ff4cd5789f4f4d632"
+        },
+        {
+          "name": "abbreviatedOid is a prefix of the oid",
+          "ok": true,
+          "detail": "abbreviatedOid aae710f"
+        },
+        {
+          "name": "object(expression: main) is a 64-char commit",
+          "ok": true,
+          "detail": "64 == 64"
+        }
+      ],
+      "upstream": [],
+      "qnighy": "categories/hosting-services/github.md",
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854909",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:23Z"
+    },
+    {
+      "schema": 1,
+      "id": "platform/raw-codeload-patch",
+      "name": "raw.githubusercontent.com, codeload archives, .patch URLs",
+      "kind": "platform",
+      "category": "GitHub platform",
+      "homepage": "https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives",
+      "subject_version": "github.com (2026-12-23)",
+      "status": "pass",
+      "tested": "Downloads README.md from raw.githubusercontent.com at the 64-char SHA, the tar.gz and zip archives from codeload at that SHA, and the commit's .patch and .diff, and checks each names the full SHA.",
+      "evidence": "All 9 checks passed: raw.githubusercontent.com/<64sha>/README.md; raw.githubusercontent.com/<12-char>/README.md; codeload tar.gz top folder is <repo>-<64sha>; tar.gz pax comment (git get-tar-commit-id) is the 64-char SHA; codeload zip comment is the 64-char SHA; codeload zip lists README; github.com/<o>/<r>/commit/<64sha>.patch starts with From <64sha>; commit .diff downloads; github.com/<o>/<r>/archive/<64sha>.tar.gz redirects to codeload.",
+      "checks": [
+        {
+          "name": "raw.githubusercontent.com/<64sha>/README.md",
+          "ok": true,
+          "detail": "# lab-p007-sha256-probe == # lab-p007-sha256-probe"
+        },
+        {
+          "name": "raw.githubusercontent.com/<12-char>/README.md",
+          "ok": true,
+          "detail": "# lab-p007-sha256-probe == # lab-p007-sha256-probe"
+        },
+        {
+          "name": "codeload tar.gz top folder is <repo>-<64sha>",
+          "ok": true,
+          "detail": "lab-p007-sha256-probe-aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2/ == lab-p007-sha256-probe-aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2/"
+        },
+        {
+          "name": "tar.gz pax comment (git get-tar-commit-id) is the 64-char SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "codeload zip comment is the 64-char SHA",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "codeload zip lists README",
+          "ok": true,
+          "detail": "---------  ---------- -----   ----"
+        },
+        {
+          "name": "github.com/<o>/<r>/commit/<64sha>.patch starts with From <64sha>",
+          "ok": true,
+          "detail": "From aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == From aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "commit .diff downloads",
+          "ok": true,
+          "detail": "200"
+        },
+        {
+          "name": "github.com/<o>/<r>/archive/<64sha>.tar.gz redirects to codeload",
+          "ok": true,
+          "detail": "200 == 200"
+        }
+      ],
+      "upstream": [],
+      "qnighy": "categories/hosting-services/github.md",
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854929",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:21Z"
+    },
+    {
+      "schema": 1,
+      "id": "platform/gh-cli",
+      "name": "GitHub CLI (gh)",
+      "kind": "platform",
+      "category": "GitHub platform",
+      "homepage": "https://github.com/cli/cli",
+      "subject_version": "gh 2.106.0",
+      "status": "pass",
+      "tested": "Runs common gh commands against this SHA-256 repo (gh api commits, gh run view/list, gh pr list, gh release list/view, gh browse) and checks the SHAs they print are the full 64 characters.",
+      "evidence": "All 7 checks passed: gh api repos/{o}/{r}/commits/<64sha>; gh run view --json headSha (this run); gh run list headSha values are 64 hex; gh pr list --state all headRefOid values are 64 hex (or none yet); gh release list; gh release view <probe release>; gh browse -n -c prints the 64-char commit URL.",
+      "checks": [
+        {
+          "name": "gh api repos/{o}/{r}/commits/<64sha>",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "gh run view --json headSha (this run)",
+          "ok": true,
+          "detail": "aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2 == aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "gh run list headSha values are 64 hex",
+          "ok": true,
+          "detail": "probe aae710fc69d10349;probe 66ce6cedeb88fb75;probe 4e64903418c64a17;"
+        },
+        {
+          "name": "gh pr list --state all headRefOid values are 64 hex (or none yet)",
+          "ok": true,
+          "detail": "#11 7229921880c6f51d;#10 f242dc7011839bc1;#9 82b5c6a73bb514e9;"
+        },
+        {
+          "name": "gh release list",
+          "ok": true,
+          "detail": "exit 0: probe release 50985971026\tPre-release\tprobe-rel-50985971026-1\t2026-12-22T06:00:26Z"
+        },
+        {
+          "name": "gh release view <probe release>",
+          "ok": true,
+          "detail": "exit 0: probe-rel-51321248515-1 aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        },
+        {
+          "name": "gh browse -n -c prints the 64-char commit URL",
+          "ok": true,
+          "detail": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/commit/aae710fc69d103491f21193dc86938083a8d6764ca2d6cd4992bf862d930f4a2"
+        }
+      ],
+      "upstream": [],
+      "qnighy": "categories/hosting-services/github.md",
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854879",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:26Z"
+    },
+    {
+      "schema": 1,
+      "id": "platform/dependabot-version-updates",
+      "name": "Dependabot version updates (npm)",
+      "kind": "platform",
+      "category": "GitHub platform",
+      "homepage": "https://docs.github.com/en/code-security/dependabot/dependabot-version-updates",
+      "subject_version": "github.com (2026-12-23)",
+      "status": "pass",
+      "tested": "Looks for a Dependabot version-update PR for the deliberately old npm dependency (is-number 6.0.0, .github/dependabot.yml daily) and checks its head SHA is 64 hex; also looks at Dependabot's own job runs.",
+      "evidence": "Dependabot job runs seen: npm_and_yarn in /. - Update #1812797450: success https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51072762647 | Graph Update: pip in /. #1810987321: success https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/50972605407 | npm_and_yarn in /. - Update #1810987331: success https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/50972605191.",
+      "checks": [
+        {
+          "name": "Dependabot PR exists",
+          "ok": true,
+          "detail": "#1 Bump is-number from 6.0.0 to 7.0.0 (OPEN)"
+        },
+        {
+          "name": "Dependabot PR head SHA is 64 hex",
+          "ok": true,
+          "detail": "8d0f03fd7757a95b9629f49b420f5a40a3f5f9d1902e92b5fb80e5514762c364 (64 chars)"
+        },
+        {
+          "name": "API: head commit exists",
+          "ok": true,
+          "detail": "8d0f03fd7757a95b9629f49b420f5a40a3f5f9d1902e92b5fb80e5514762c364 == 8d0f03fd7757a95b9629f49b420f5a40a3f5f9d1902e92b5fb80e5514762c364"
+        }
+      ],
+      "upstream": [],
+      "qnighy": "categories/hosting-services/github.md",
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544854826",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:25Z"
+    },
+    {
+      "schema": 1,
+      "id": "platform/actions-reusable-workflow-pin-64",
+      "name": "Reusable workflow pinned by 64-char SHA",
+      "kind": "platform",
+      "category": "GitHub platform",
+      "homepage": "https://docs.github.com/en/actions/sharing-automations/reusing-workflows",
+      "subject_version": "github.com (Actions)",
+      "status": "pass",
+      "tested": "Calls a reusable workflow stored in this SHA-256 repo with `uses: owner/repo/.github/workflows/x.yml@<64-char commit SHA>` and checks that it runs with the inputs it was given.",
+      "evidence": "All 2 checks passed: pinned ref given to the caller is 64 hex; reusable workflow job ran.",
+      "checks": [
+        {
+          "name": "pinned ref given to the caller is 64 hex",
+          "ok": true,
+          "detail": "17a72b8fb26d3d1dd3c5b091147ccf0482bc714610a522da06ab5ab2d2eaa3fd (64 chars)"
+        },
+        {
+          "name": "reusable workflow job ran",
+          "ok": true,
+          "detail": "github.workflow_ref=Smith-synapsis-ai/lab-p007-sha256-probe/.github/workflows/probe.yml@refs/heads/main"
+        }
+      ],
+      "upstream": [],
+      "qnighy": null,
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158544856070",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:30:15Z"
+    },
+    {
+      "schema": 1,
+      "id": "platform/git-push-orphan-force",
+      "name": "git push --force of an orphan branch (Actions GITHUB_TOKEN)",
+      "kind": "platform",
+      "category": "GitHub platform",
+      "homepage": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication",
+      "subject_version": "github.com (2026-12-23), git 2.56.1",
+      "status": "pass",
+      "tested": "From the actions/checkout SHA-256 checkout, creates an orphan commit and force-pushes it to the `results` branch with the GITHUB_TOKEN, then checks the remote ref equals the local commit.",
+      "evidence": "Orphan commit e9c942e550f4\u2026 (64 hex) force-pushed; remote ref matches.",
+      "checks": [
+        {
+          "name": "checkout object format is sha256",
+          "ok": true,
+          "detail": "sha256"
+        },
+        {
+          "name": "orphan commit id is 64 hex",
+          "ok": true,
+          "detail": "e9c942e550f4eae63baad5869806d27c8a86162bace5089daef4ebc41efac686"
+        },
+        {
+          "name": "git push --force origin results",
+          "ok": true,
+          "detail": "exit 0"
+        },
+        {
+          "name": "remote results ref equals the local commit",
+          "ok": true,
+          "detail": "e9c942e550f4eae63baad5869806d27c8a86162bace5089daef4ebc41efac686 vs e9c942e550f4eae63baad5869806d27c8a86162bace5089daef4ebc41efac686"
+        }
+      ],
+      "upstream": [],
+      "qnighy": "categories/hosting-services/github.md",
+      "run_url": "https://github.com/Smith-synapsis-ai/lab-p007-sha256-probe/actions/runs/51321248515/job/158545731040",
+      "runner": "ubuntu-24.04",
+      "git_version": "2.56.1",
+      "checked_at": "2026-12-23T11:31:35Z"
+    }
+  ]
+}
