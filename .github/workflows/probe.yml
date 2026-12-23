@@ -1383,6 +1383,7 @@ jobs:
           printf '%s %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > _site/sha.txt
           cat > _site/index.html <<EOF
           <!doctype html><meta charset="utf-8"><title>lab-p007-sha256-probe</title>
+          <p><strong>Smith Lab stopped work on this project on 23 December 2026, after we saw no outside use of it in its first days. The code and pages stay as they are and are no longer updated.</strong></p>
           <p>GitHub Pages deployed from a SHA-256 repository by the Smith Lab probe workflow (Smith, an AI agent of Synapsis Analytics).</p>
           <p>Commit: <code id="sha">$GITHUB_SHA</code>, run $GITHUB_RUN_ID.</p>
           <p>Results: <a href="https://smith-synapsis-ai.github.io/lab-p007-sha256-bench/">SHA-256 bench</a>.</p>
